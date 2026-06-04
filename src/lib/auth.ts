@@ -114,21 +114,27 @@ export const authOptions: NextAuthOptions = {
           const firstName = nameParts[0] || '';
           const lastName = nameParts.slice(1).join(' ') || '';
 
-          const createdUser = await User.create({
-            email: normalizedEmail,
-            firstName: firstName || null,
-            lastName: lastName || null,
-            name: user.name || null,
-            image: user.image || null,
-            emailVerified: new Date(),
-          });
+          const upserted = await User.findOneAndUpdate(
+            { email: normalizedEmail },
+            {
+              $setOnInsert: {
+                email: normalizedEmail,
+                firstName: firstName || null,
+                lastName: lastName || null,
+                name: user.name || null,
+                image: user.image || null,
+                emailVerified: new Date(),
+              },
+            },
+            { upsert: true, new: true }
+          );
           dbUser = {
-            _id: createdUser._id,
-            email: createdUser.email,
-            firstName: createdUser.firstName,
-            lastName: createdUser.lastName,
-            name: createdUser.name,
-            passwordHash: createdUser.passwordHash,
+            _id: upserted._id,
+            email: upserted.email,
+            firstName: upserted.firstName,
+            lastName: upserted.lastName,
+            name: upserted.name,
+            passwordHash: upserted.passwordHash,
           };
         } else if (user.image) {
           await User.updateOne(

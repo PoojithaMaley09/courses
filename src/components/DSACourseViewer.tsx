@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { DSAChapter, DSALesson, CodeExample, QuizQuestion } from '@/types/dsa-course';
 import { Icon } from './Icons';
 
@@ -26,6 +26,11 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
 
   const currentChapter = course.chapters.find(c => c.id === activeChapter);
   const currentLesson = currentChapter?.lessons.find(l => l.id === activeLesson);
+
+  useEffect(() => {
+    setQuizAnswers({});
+    setShowQuizResults(false);
+  }, [activeLesson]);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -708,21 +713,68 @@ function QuizTab({
   );
 }
 
-// Markdown formatter
 function formatMarkdown(content: string): string {
-  return content
-    .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold text-white mt-6 mb-3">$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2 class="text-xl font-bold text-white mt-8 mb-4">$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold text-white mt-8 mb-4">$1</h1>')
-    .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="bg-zinc-900 border border-zinc-800 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-green-400">$2</code></pre>')
+  const lines = content.split('\n');
+  const output: string[] = [];
+  let inCodeBlock = false;
+  const codeLines: string[] = [];
+  let pendingBlank = false;
+
+  for (const raw of lines) {
+    if (raw.trimStart().startsWith('```')) {
+      if (inCodeBlock) {
+        const escaped = codeLines.join('\n')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        output.push(`<pre class="bg-zinc-900 border border-zinc-800 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-green-400">${escaped}</code></pre>`);
+        codeLines.length = 0;
+        inCodeBlock = false;
+      } else {
+        inCodeBlock = true;
+      }
+      pendingBlank = false;
+      continue;
+    }
+
+    if (inCodeBlock) {
+      codeLines.push(raw);
+      continue;
+    }
+
+    if (raw.trim() === '') {
+      pendingBlank = true;
+      continue;
+    }
+
+    if (pendingBlank && output.length > 0) {
+      output.push('<div class="mt-4"></div>');
+      pendingBlank = false;
+    }
+
+    if (/^### /.test(raw)) {
+      output.push(`<h3 class="text-lg font-semibold text-white mt-6 mb-3">${inlineFmt(raw.slice(4))}</h3>`);
+    } else if (/^## /.test(raw)) {
+      output.push(`<h2 class="text-xl font-bold text-white mt-8 mb-4">${inlineFmt(raw.slice(3))}</h2>`);
+    } else if (/^# /.test(raw)) {
+      output.push(`<h1 class="text-2xl font-bold text-white mt-8 mb-4">${inlineFmt(raw.slice(2))}</h1>`);
+    } else if (/^---$/.test(raw.trim())) {
+      output.push('<hr class="border-zinc-800 my-6" />');
+    } else if (/^\|(.+)\|$/.test(raw)) {
+      const cells = raw.split('|').filter(c => c.trim());
+      if (!cells.some(c => /^[-\s]+$/.test(c))) {
+        output.push(`<tr>${cells.map(c => `<td class="border border-zinc-700 px-3 py-2 text-sm">${c.trim()}</td>`).join('')}</tr>`);
+      }
+    } else {
+      output.push(`<p class="mt-2 text-zinc-300 leading-relaxed">${inlineFmt(raw)}</p>`);
+    }
+  }
+
+  return output.join('\n');
+}
+
+function inlineFmt(text: string): string {
+  return text
     .replace(/`([^`]+)`/g, '<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-300 text-sm">$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-    .replace(/^\|(.+)\|$/gm, (match) => {
-      const cells = match.split('|').filter(c => c.trim());
-      const isHeader = cells.some(c => c.includes('---'));
-      if (isHeader) return '';
-      return `<tr>${cells.map(c => `<td class="border border-zinc-700 px-3 py-2 text-sm">${c.trim()}</td>`).join('')}</tr>`;
-    })
-    .replace(/^---$/gm, '<hr class="border-zinc-800 my-6" />')
-    .replace(/\n\n/g, '</p><p class="mt-4 text-zinc-300">');
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
 }

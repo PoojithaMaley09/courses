@@ -292,6 +292,31 @@ export default function DashboardPage() {
             Activity heatmap based on lesson events in the last 90 days.
           </p>
         </section>
+
+        {/* Quick Links */}
+        <section>
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <Icon.Link className="w-4 h-4 text-zinc-400" /> Quick Links
+          </h2>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { href: '/', label: 'Generate Course', emoji: '⚡', desc: 'AI-powered courses' },
+              { href: '/syllabus', label: 'Syllabus Planner', emoji: '📄', desc: 'Upload & get videos' },
+              { href: '/notion-templates', label: 'Notion Templates', emoji: '📒', desc: 'Study smarter' },
+              { href: '/history', label: 'Course History', emoji: '🕐', desc: 'Past courses' },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="bg-zinc-900 border border-zinc-800 hover:border-zinc-600 rounded-xl p-4 transition-colors group"
+              >
+                <div className="text-2xl mb-2">{link.emoji}</div>
+                <p className="font-medium text-sm group-hover:text-white transition-colors">{link.label}</p>
+                <p className="text-zinc-500 text-xs mt-0.5">{link.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

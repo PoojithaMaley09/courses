@@ -419,74 +419,199 @@ function getOneShotCourseVideos(query: string) {
   };
 }
 
-// Curated educational videos for common programming topics
 function getCuratedVideos(query: string, count: number) {
   const queryLower = query.toLowerCase();
-  
-  // Map of topics to actual relevant YouTube video IDs
+
   const topicVideos: Record<string, Array<{videoId: string, title: string, channelTitle: string}>> = {
-    'pointer': [
-      { videoId: 'zuegQmMdy8M', title: 'Pointers in C / C++ [Full Course]', channelTitle: 'freeCodeCamp.org' },
-      { videoId: 'DTxHyVn0ODg', title: 'C++ Pointers - Finally Understand Pointers', channelTitle: 'The Cherno' },
-      { videoId: 'h-HBipu_1P0', title: 'Introduction to Pointers in C++', channelTitle: 'Neso Academy' },
-    ],
-    'c++': [
-      { videoId: 'vLnPwxZdW4Y', title: 'C++ Tutorial for Beginners - Full Course', channelTitle: 'freeCodeCamp.org' },
-      { videoId: '8jLOx1hD3_o', title: 'C++ Tutorial For Beginners', channelTitle: 'Traversy Media' },
-      { videoId: 'GQp1zzTwrIg', title: 'C++ Programming Course - Beginner to Advanced', channelTitle: 'freeCodeCamp.org' },
-    ],
-    'react': [
-      { videoId: 'bMknfKXIFA8', title: 'React Course - Beginner Tutorial for React JavaScript Library', channelTitle: 'freeCodeCamp.org' },
-      { videoId: 'w7ejDZ8SWv8', title: 'React JS Crash Course', channelTitle: 'Traversy Media' },
-      { videoId: 'LDB4uaJ87e0', title: 'React Hooks Tutorial', channelTitle: 'Fireship' },
-    ],
-    'hook': [
-      { videoId: 'TNhaISOUy6Q', title: 'React Hooks Tutorial - A Crash Course', channelTitle: 'Academind' },
-      { videoId: 'O6P86uwfdR0', title: 'React Hooks Explained', channelTitle: 'Web Dev Simplified' },
-      { videoId: 'dpw9EHDh2bM', title: 'Learn React Hooks In One Hour', channelTitle: 'Web Dev Simplified' },
-    ],
-    'python': [
-      { videoId: 'rfscVS0vtbw', title: 'Learn Python - Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
-      { videoId: '_uQrJ0TkZlc', title: 'Python Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
-      { videoId: 'XKHEtdqhLK8', title: 'Python Full Course', channelTitle: 'Bro Code' },
-    ],
-    'javascript': [
-      { videoId: 'PkZNo7MFNFg', title: 'Learn JavaScript - Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
-      { videoId: 'W6NZfCO5SIk', title: 'JavaScript Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
-      { videoId: 'hdI2bqOjy3c', title: 'JavaScript Crash Course For Beginners', channelTitle: 'Traversy Media' },
-    ],
-    'async': [
-      { videoId: 'vn3tm0quoqE', title: 'JavaScript Promises, Async/Await', channelTitle: 'The Coding Train' },
-      { videoId: 'PoRJizFvM7s', title: 'Async JS Crash Course - Callbacks, Promises, Async Await', channelTitle: 'Traversy Media' },
-      { videoId: 'ZYb_ZU8LNxs', title: 'JavaScript Async Await', channelTitle: 'Web Dev Simplified' },
-    ],
-    'sql': [
-      { videoId: 'HXV3zeQKqGY', title: 'SQL Tutorial - Full Database Course for Beginners', channelTitle: 'freeCodeCamp.org' },
-      { videoId: '27axs9dO7AE', title: 'Learn SQL in 1 Hour - SQL Basics for Beginners', channelTitle: 'Programming with Mosh' },
-      { videoId: '5OdVJbNCSso', title: 'SQL Joins Tutorial', channelTitle: 'Joey Blue' },
-    ],
-    'git': [
-      { videoId: 'RGOj5yH7evk', title: 'Git and GitHub for Beginners - Crash Course', channelTitle: 'freeCodeCamp.org' },
-      { videoId: 'SWYqp7iY_Tc', title: 'Git & GitHub Crash Course For Beginners', channelTitle: 'Traversy Media' },
-      { videoId: 'USjZcfj8yxE', title: 'Learn Git in 15 Minutes', channelTitle: 'Colt Steele' },
+    'artificial intelligence': [
+      { videoId: 'JMUxmLyrhSk', title: 'Artificial Intelligence Full Course', channelTitle: 'Edureka' },
+      { videoId: 'mJeNghZXtMo', title: 'AI For Everyone - Crash Course', channelTitle: 'freeCodeCamp.org' },
     ],
     'machine learning': [
       { videoId: 'i_LwzRVP7bg', title: 'Machine Learning for Beginners', channelTitle: 'freeCodeCamp.org' },
       { videoId: 'NWONeJKn6kc', title: 'Machine Learning Full Course', channelTitle: 'Edureka' },
-      { videoId: 'GwIo3gDZCVQ', title: 'Machine Learning Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+    ],
+    'deep learning': [
+      { videoId: 'VyWAvY2CF9c', title: 'Deep Learning Crash Course for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'aircAruvnKk', title: 'But what is a neural network?', channelTitle: '3Blue1Brown' },
+    ],
+    'neural network': [
+      { videoId: 'aircAruvnKk', title: 'But what is a neural network?', channelTitle: '3Blue1Brown' },
+      { videoId: 'GvQwE2OhL8I', title: 'Neural Networks Explained', channelTitle: 'Computerphile' },
+    ],
+    'natural language': [
+      { videoId: 'fOvTtapxa9c', title: 'Natural Language Processing Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'n25JjoixM3I', title: 'NLP Tutorial for Beginners', channelTitle: 'Krish Naik' },
+    ],
+    'computer vision': [
+      { videoId: 'oXlwWbU8l2o', title: 'OpenCV Course - Full Tutorial with Python', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'tPYj3fFJGjk', title: 'Computer Vision Crash Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'reinforcement learning': [
+      { videoId: 'nIgIv4IfJ6s', title: 'Reinforcement Learning in 3 Hours', channelTitle: 'Nicholas Renotte' },
+      { videoId: 'ELE2_Mftqoc', title: 'Reinforcement Learning Explained', channelTitle: 'Computerphile' },
+    ],
+    'knowledge representation': [
+      { videoId: 'JMUxmLyrhSk', title: 'AI Knowledge Representation', channelTitle: 'Edureka' },
+      { videoId: 'kWmX3pd1f10', title: 'Knowledge Representation and Reasoning', channelTitle: 'MIT OpenCourseWare' },
+    ],
+    'search': [
+      { videoId: 'oDqjPvD1T1Y', title: 'Search Algorithms - BFS and DFS', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'PMMc4VsIacU', title: 'A* Search Algorithm', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'heuristic': [
+      { videoId: 'PMMc4VsIacU', title: 'A* Search Algorithm with Heuristics', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'oDqjPvD1T1Y', title: 'Heuristic and Informed Search', channelTitle: 'CS Dojo' },
+    ],
+    'planning': [
+      { videoId: 'JMUxmLyrhSk', title: 'AI Planning and Decision Making', channelTitle: 'Edureka' },
+      { videoId: 'mJeNghZXtMo', title: 'AI Planning - Full Overview', channelTitle: 'freeCodeCamp.org' },
     ],
     'data structure': [
       { videoId: '8hly31xKli0', title: 'Data Structures Easy to Advanced Course', channelTitle: 'freeCodeCamp.org' },
       { videoId: 'RBSGKlAvoiM', title: 'Data Structures Full Course', channelTitle: 'freeCodeCamp.org' },
-      { videoId: 'zg9ih6SVACc', title: 'Data Structures Tutorial', channelTitle: 'Apna College' },
+    ],
+    'algorithm': [
+      { videoId: 'kRV_FF0Go6w', title: 'Algorithms Course - Full Tutorial', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'BBpAmxU_NQo', title: 'Introduction to Algorithms', channelTitle: 'MIT OpenCourseWare' },
+    ],
+    'sorting': [
+      { videoId: 'HtSuA80QTyo', title: 'Sorting Algorithms Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'pkkFqlG0Cf4', title: 'Quick Sort in 4 Minutes', channelTitle: 'Michael Sambol' },
+    ],
+    'graph': [
+      { videoId: 'tWVWeAqZ0WU', title: 'Graph Algorithms for Technical Interviews', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'bSZ57h7GGmw', title: 'Graph Theory Tutorial', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'dynamic programming': [
+      { videoId: 'oBt53YbR9Kk', title: 'Dynamic Programming - Learn to Solve Problems', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'vYquumk4nXE', title: 'Dynamic Programming Tutorial', channelTitle: 'Back To Back SWE' },
+    ],
+    'database': [
+      { videoId: 'HXV3zeQKqGY', title: 'Database Design Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'ztHopE5Wnpc', title: 'DBMS Full Course', channelTitle: 'Edureka' },
+    ],
+    'sql': [
+      { videoId: 'HXV3zeQKqGY', title: 'SQL Tutorial - Full Database Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: '27axs9dO7AE', title: 'Learn SQL in 1 Hour', channelTitle: 'Programming with Mosh' },
+    ],
+    'operating system': [
+      { videoId: '26QPDBe-NB8', title: 'Operating Systems Full Course', channelTitle: 'Neso Academy' },
+      { videoId: 'vBURTt97EkA', title: 'Operating System Concepts', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'network': [
+      { videoId: 'qiQR5rTSshw', title: 'Computer Networking Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'IPvYjXCsTg8', title: 'Computer Networks - Full Course', channelTitle: 'Neso Academy' },
+    ],
+    'software engineering': [
+      { videoId: 'O753uuutqH8', title: 'Software Engineering Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'HBslDbell8A', title: 'Software Development Life Cycle', channelTitle: 'Edureka' },
+    ],
+    'object oriented': [
+      { videoId: 'SiBw7os-_zI', title: 'Object-Oriented Programming Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'pTB0EiLXUC8', title: 'OOP Concepts in Java', channelTitle: 'Programming with Mosh' },
+    ],
+    'design pattern': [
+      { videoId: 'tv-_1er1mWI', title: 'Design Patterns Tutorial', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'NU_1StN5Tkk', title: 'Design Patterns Explained', channelTitle: 'Fireship' },
+    ],
+    'automata': [
+      { videoId: 'Qa6csfkKeNs', title: 'Theory of Automata and Formal Languages', channelTitle: 'Neso Academy' },
+      { videoId: 'HyUK5RAJg1c', title: 'Theory of Computation Full Course', channelTitle: 'Neso Academy' },
+    ],
+    'compiler': [
+      { videoId: 'vcSijrRsrY0', title: 'Compilers - Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'vdzZRN2KWRA', title: 'Compiler Design Tutorial', channelTitle: 'Neso Academy' },
+    ],
+    'computer architecture': [
+      { videoId: 'zLP_X4wyHbY', title: 'Computer Organization and Architecture', channelTitle: 'Neso Academy' },
+      { videoId: 'HjneAhCy2N4', title: 'Computer Architecture - Full Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'digital': [
+      { videoId: 'FZGugFqdr60', title: 'Digital Logic Design Full Course', channelTitle: 'Neso Academy' },
+      { videoId: 'HjneAhCy2N4', title: 'Digital Systems and Computer Architecture', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'linear algebra': [
+      { videoId: 'fNk_zzaMoSs', title: 'Essence of Linear Algebra', channelTitle: '3Blue1Brown' },
+      { videoId: 'kjBOesZCoqc', title: 'Linear Algebra Full Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'statistics': [
+      { videoId: 'xxpc-HPKN28', title: 'Statistics Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'tcusIOfI_GM', title: 'Statistics for Data Science', channelTitle: 'Edureka' },
+    ],
+    'probability': [
+      { videoId: 'uzkc-qNVoOk', title: 'Probability - Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'SkidyDQuupA', title: 'Probability Tutorial', channelTitle: 'The Organic Chemistry Tutor' },
+    ],
+    'calculus': [
+      { videoId: 'WUvTyaaNkzM', title: 'The Essence of Calculus', channelTitle: '3Blue1Brown' },
+      { videoId: 'riXcZT2ICjA', title: 'Calculus 1 - Full College Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'security': [
+      { videoId: 'inWWhr5tnEA', title: 'Cyber Security Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'hXSFdwIOfnE', title: 'Cybersecurity Crash Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'cryptography': [
+      { videoId: 'AQDCe585Lnc', title: 'Cryptography Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'o9pT9cWzbnI', title: 'Encryption and Cryptography', channelTitle: 'Computerphile' },
+    ],
+    'pointer': [
+      { videoId: 'zuegQmMdy8M', title: 'Pointers in C / C++ [Full Course]', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'DTxHyVn0ODg', title: 'C++ Pointers - Finally Understand Pointers', channelTitle: 'The Cherno' },
+    ],
+    'c++': [
+      { videoId: 'vLnPwxZdW4Y', title: 'C++ Tutorial for Beginners - Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'GQp1zzTwrIg', title: 'C++ Programming Course', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'java': [
+      { videoId: 'xk4_1vDrzzo', title: 'Java Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+      { videoId: 'A74TOX803D0', title: 'Java Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
+    ],
+    'python': [
+      { videoId: 'rfscVS0vtbw', title: 'Learn Python - Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: '_uQrJ0TkZlc', title: 'Python Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+    ],
+    'javascript': [
+      { videoId: 'PkZNo7MFNFg', title: 'Learn JavaScript - Full Course for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'W6NZfCO5SIk', title: 'JavaScript Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+    ],
+    'typescript': [
+      { videoId: 'BwuLxPH8Its', title: 'TypeScript Full Course for Beginners', channelTitle: 'Dave Gray' },
+      { videoId: 'd56mG7DezGs', title: 'TypeScript Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+    ],
+    'react': [
+      { videoId: 'bMknfKXIFA8', title: 'React Course - Beginner Tutorial', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'w7ejDZ8SWv8', title: 'React JS Crash Course', channelTitle: 'Traversy Media' },
+    ],
+    'hook': [
+      { videoId: 'TNhaISOUy6Q', title: 'React Hooks Tutorial', channelTitle: 'Academind' },
+      { videoId: 'O6P86uwfdR0', title: 'React Hooks Explained', channelTitle: 'Web Dev Simplified' },
+    ],
+    'async': [
+      { videoId: 'vn3tm0quoqE', title: 'JavaScript Promises, Async/Await', channelTitle: 'The Coding Train' },
+      { videoId: 'PoRJizFvM7s', title: 'Async JS Crash Course', channelTitle: 'Traversy Media' },
+    ],
+    'git': [
+      { videoId: 'RGOj5yH7evk', title: 'Git and GitHub for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'SWYqp7iY_Tc', title: 'Git & GitHub Crash Course', channelTitle: 'Traversy Media' },
+    ],
+    'docker': [
+      { videoId: 'fqMOX6JJhGo', title: 'Docker Tutorial for Beginners', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'pg19Z8LL06w', title: 'Docker Tutorial for Beginners', channelTitle: 'Programming with Mosh' },
+    ],
+    'cloud': [
+      { videoId: 'M988_fsOSWo', title: 'AWS Cloud Practitioner Full Course', channelTitle: 'freeCodeCamp.org' },
+      { videoId: 'mxT233EdY5c', title: 'Cloud Computing Tutorial', channelTitle: 'Edureka' },
     ],
   };
 
-  // Find matching videos
+  // Word-boundary matching to avoid "git" matching "digital", "graph" matching "cryptography"
   let matchedVideos: Array<{videoId: string, title: string, channelTitle: string}> = [];
-  
+
   for (const [topic, videos] of Object.entries(topicVideos)) {
-    if (queryLower.includes(topic)) {
+    const escaped = topic.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wordBoundaryRe = new RegExp(`(?<![a-z])${escaped}(?![a-z])`, 'i');
+    if (wordBoundaryRe.test(queryLower)) {
       matchedVideos = [...matchedVideos, ...videos];
     }
   }

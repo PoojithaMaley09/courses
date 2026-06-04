@@ -117,10 +117,10 @@ public class Learn${topic.replace(/\\s+/g, '')} {
     // Process data
     foreach (var item in data) {
       // Your implementation here
-      Console.WriteLine(\`Processing: \${item}\`);
+      Console.WriteLine($"Processing: {item}");
     }
     
-    Console.WriteLine("Completed learning ${topic}");
+    Console.WriteLine($"Completed learning ${topic}");
   }
 }
 \`\`\``,
@@ -182,6 +182,13 @@ export async function POST(request: NextRequest) {
     if (!topic) {
       return NextResponse.json(
         { success: false, error: 'Topic is required' },
+        { status: 400 }
+      );
+    }
+
+    if (typeof topic !== 'string' || topic.length > 500) {
+      return NextResponse.json(
+        { success: false, error: 'Topic must be a string under 500 characters' },
         { status: 400 }
       );
     }

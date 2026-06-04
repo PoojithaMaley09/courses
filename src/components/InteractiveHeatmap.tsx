@@ -27,7 +27,7 @@ const monthNames = [
 ];
 
 export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
-  const doodleRef = useRef<any>(null);
+  const doodleRef = useRef<HTMLDivElement>(null);
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isClient, setIsClient] = useState(false);
 
@@ -39,27 +39,8 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
   const dataMap = new Map(data.map((d) => [d.date, d.count]));
 
   useEffect(() => {
-    // Dynamically load CSS Doodle if not already loaded
-    if (!document.getElementById('css-doodle-style')) {
-      const link = document.createElement('link');
-      link.id = 'css-doodle-style';
-      link.rel = 'stylesheet';
-      link.href = 'https://css-doodle.com/css/css-doodle.css';
-      document.head.appendChild(link);
-    }
-
-    const win = window as any;
-    if (!win.CSSDoodle) {
-      const script = document.createElement('script');
-      script.src = 'https://css-doodle.com/write/css-doodle.js';
-      script.onload = () => {
-        updateCalendar(currentDate);
-      };
-      document.head.appendChild(script);
-    } else {
-      updateCalendar(currentDate);
-    }
-  }, [currentDate]);
+    updateCalendar(currentDate);
+  }, [currentDate, data]);
 
   const getColorForCount = (count: number): string => {
     if (count === 0) return '#212121';

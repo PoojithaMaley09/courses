@@ -14,7 +14,7 @@ export default function CourseGeneratorForm({ onGenerate, isLoading }: CourseGen
   const [language, setLanguage] = useState('Python');
 
   const languageOptions = useMemo(() => {
-    return courseSystemBlueprint.languages.sort();
+    return [...courseSystemBlueprint.languages].sort();
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {

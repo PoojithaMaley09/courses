@@ -2,6 +2,7 @@
 
 import { Lesson } from '@/types/course';
 import YouTubeEmbed from './YouTubeEmbed';
+import QuizComponent from './QuizComponent';
 import { useState } from 'react';
 import { Icon } from './Icons';
 
@@ -48,7 +49,7 @@ export default function LessonCard({ lesson, lessonNumber, isActive, onToggle }:
         <div className="border-t border-zinc-800">
           {/* Tabs */}
           <div className="flex border-b border-zinc-800 bg-zinc-900/30">
-            {(['content', 'videos'] as const).map((tab) => (
+            {(['content', 'videos', 'quiz'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -66,6 +67,11 @@ export default function LessonCard({ lesson, lessonNumber, isActive, onToggle }:
                 {tab === 'videos' && (
                   <span className="flex items-center gap-2">
                     <Icon.Video className="w-3.5 h-3.5" /> Videos ({lesson.youtubeVideos.length})
+                  </span>
+                )}
+                {tab === 'quiz' && (
+                  <span className="flex items-center gap-2">
+                    <Icon.ClipboardCheck className="w-3.5 h-3.5" /> Quiz ({lesson.quiz.length})
                   </span>
                 )}
               </button>
@@ -111,10 +117,9 @@ export default function LessonCard({ lesson, lessonNumber, isActive, onToggle }:
 
                 {/* Main Content */}
                 <div className="prose prose-invert max-w-none">
-                  <div 
-                    className="text-gray-300 leading-relaxed"
-                    dangerouslySetInnerHTML={{ 
-                      __html: formatContent(lesson.content) 
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: formatContent(lesson.content)
                     }}
                   />
                 </div>
@@ -136,6 +141,14 @@ export default function LessonCard({ lesson, lessonNumber, isActive, onToggle }:
                 )}
               </div>
             )}
+
+            {activeTab === 'quiz' && (
+              <QuizComponent
+                questions={lesson.quiz}
+                lessonTitle={lesson.title}
+                lessonId={lesson.id}
+              />
+            )}
           </div>
         </div>
       )}
@@ -144,17 +157,60 @@ export default function LessonCard({ lesson, lessonNumber, isActive, onToggle }:
 }
 
 function formatContent(content: string): string {
-  // Simple markdown-like formatting
-  return content
-    .replace(/^### (.+)$/gm, '<h3 class="text-lg font-semibold text-white mt-6 mb-3">$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2 class="text-xl font-bold text-white mt-8 mb-4">$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1 class="text-2xl font-bold text-white mt-8 mb-4">$1</h1>')
-    .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="bg-gray-800 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-green-300">$2</code></pre>')
+  const lines = content.split('\n');
+  const output: string[] = [];
+  let inCodeBlock = false;
+  const codeLines: string[] = [];
+  let pendingBlank = false;
+
+  for (const raw of lines) {
+    if (raw.trimStart().startsWith('```')) {
+      if (inCodeBlock) {
+        const escaped = codeLines.join('\n')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        output.push(`<pre class="bg-gray-800 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-green-300">${escaped}</code></pre>`);
+        codeLines.length = 0;
+        inCodeBlock = false;
+      } else {
+        inCodeBlock = true;
+      }
+      pendingBlank = false;
+      continue;
+    }
+
+    if (inCodeBlock) {
+      codeLines.push(raw);
+      continue;
+    }
+
+    if (raw.trim() === '') {
+      pendingBlank = true;
+      continue;
+    }
+
+    if (pendingBlank && output.length > 0) {
+      output.push('<div class="mt-4"></div>');
+      pendingBlank = false;
+    }
+
+    if (/^### /.test(raw)) {
+      output.push(`<h3 class="text-lg font-semibold text-white mt-6 mb-3">${inlineFormat(raw.slice(4))}</h3>`);
+    } else if (/^## /.test(raw)) {
+      output.push(`<h2 class="text-xl font-bold text-white mt-8 mb-4">${inlineFormat(raw.slice(3))}</h2>`);
+    } else if (/^# /.test(raw)) {
+      output.push(`<h1 class="text-2xl font-bold text-white mt-8 mb-4">${inlineFormat(raw.slice(2))}</h1>`);
+    } else {
+      output.push(`<p class="mt-2 text-gray-300 leading-relaxed">${inlineFormat(raw)}</p>`);
+    }
+  }
+
+  return output.join('\n');
+}
+
+function inlineFormat(text: string): string {
+  return text
     .replace(/`([^`]+)`/g, '<code class="bg-gray-800 px-2 py-1 rounded text-blue-300">$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white">$1</strong>')
-    .replace(/\n\n/g, '</p><p class="mt-4">')
-    .replace(/^(.+)$/gm, (match) => {
-      if (match.startsWith('<')) return match;
-      return `<p class="mt-2">${match}</p>`;
-    });
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white">$1</strong>');
 }

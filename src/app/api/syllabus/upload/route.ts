@@ -14,13 +14,10 @@ async function extractTextFromPDF(buffer: ArrayBuffer): Promise<string> {
     const parseFn = (pdfParse as unknown as { default?: (data: Buffer) => Promise<{ text: string }> })
       .default || (pdfParse as unknown as (data: Buffer) => Promise<{ text: string }>);
     if (!parseFn) {
-      console.warn('PDF parser not available');
       return '';
     }
     const data = await parseFn(Buffer.from(buffer));
-    const text = data?.text || '';
-    console.log('PDF extraction successful. Text length:', text.length);
-    return text;
+    return data?.text || '';
   } catch (error) {
     console.error('PDF extraction error:', error instanceof Error ? error.message : String(error));
     return '';
@@ -30,9 +27,7 @@ async function extractTextFromPDF(buffer: ArrayBuffer): Promise<string> {
 async function extractTextFromDocx(buffer: ArrayBuffer): Promise<string> {
   try {
     const result = await mammoth.extractRawText({ buffer: Buffer.from(buffer) });
-    const text = result?.value || '';
-    console.log('DOCX extraction successful. Text length:', text.length);
-    return text;
+    return result?.value || '';
   } catch (error) {
     console.error('DOCX extraction error:', error instanceof Error ? error.message : String(error));
     return '';
@@ -41,23 +36,11 @@ async function extractTextFromDocx(buffer: ArrayBuffer): Promise<string> {
 
 async function extractTextFromImage(buffer: ArrayBuffer, fileName: string): Promise<string> {
   try {
-    console.log('Starting OCR for image:', fileName);
-    
-    // Convert buffer to Base64 for Tesseract
     const base64Image = Buffer.from(buffer).toString('base64');
-    const mimeType = fileName.toLowerCase().includes('.png') ? 'image/png' : 'image/jpeg';
+    const mimeType = fileName.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
     const dataUri = `data:${mimeType};base64,${base64Image}`;
-    
-    // Run OCR using Tesseract.js
     const result = await Tesseract.recognize(dataUri, 'eng');
-    const text = result.data.text || '';
-    
-    console.log('OCR extraction successful. Text length:', text.length);
-    if (text.length > 0) {
-      console.log('First 200 chars of OCR:', text.substring(0, 200));
-    }
-    
-    return text;
+    return result.data.text || '';
   } catch (error) {
     console.error('Image OCR extraction error:', error instanceof Error ? error.message : String(error));
     return '';
@@ -69,15 +52,6 @@ function extractTopics(text: string): string[] {
   const normalized = text.replace(/\r/g, '');
   const lines = normalized.split('\n');
   const topics: string[] = [];
-
-  // DEBUG: Log the actual text being processed
-  console.log('===== TOPIC EXTRACTION DEBUG =====');
-  console.log('Total lines:', lines.length);
-  console.log('First 20 lines:');
-  lines.slice(0, 20).forEach((line: string, idx: number) => {
-    console.log(`[${idx}]: "${line}"`);
-  });
-  console.log('==================================\n');
 
   // Strategy 1: Extract explicit Unit/Module/Week/Chapter headings with names
   // Much more flexible regex to handle OCR artifacts and spacing issues
@@ -99,7 +73,6 @@ function extractTopics(text: string): string[] {
           // Remove "Unit X" from start if it's there
           unitName = unitName.replace(/^(?:unit|module|week|chapter)\s*\d+\s*[:.\-\s]*/i, '').trim();
           if (unitName && !topics.includes(unitName)) {
-            console.log('Found unit via pattern:', unitName);
             topics.push(unitName);
           }
         }
@@ -117,7 +90,6 @@ function extractTopics(text: string): string[] {
           if (unitName && unitName.length >= 3 && unitName.length <= 200) {
             unitName = unitName.replace(/^(?:unit|module|week|chapter)\s*\d+\s*[:.\-\s]*/i, '').trim();
             if (unitName && !topics.includes(unitName)) {
-              console.log('Found unit via pattern:', unitName);
               topics.push(unitName);
             }
           }
@@ -127,7 +99,6 @@ function extractTopics(text: string): string[] {
   }
 
   if (topics.length > 0) {
-    console.log('Successfully extracted units via explicit patterns:', topics);
     return topics.slice(0, 50);
   }
 
@@ -146,7 +117,6 @@ function extractTopics(text: string): string[] {
     if (topicKeywords.some(kw => lowerCleaned.startsWith(kw)) && 
         cleaned.length >= 3 && cleaned.length <= 200) {
       if (!topics.includes(cleaned)) {
-        console.log('Found topic via keyword:', cleaned);
         topics.push(cleaned);
       }
     }
@@ -154,7 +124,6 @@ function extractTopics(text: string): string[] {
   }
 
   if (topics.length > 0) {
-    console.log('Successfully extracted topics via keywords:', topics);
     return topics.slice(0, 50);
   }
 
@@ -171,7 +140,6 @@ function extractTopics(text: string): string[] {
         !cleaned.toLowerCase().includes('marks') &&
         !cleaned.toLowerCase().includes('syllabus')) {
       if (!topics.includes(cleaned)) {
-        console.log('Found capitalized topic:', cleaned);
         topics.push(cleaned);
       }
     }
@@ -179,7 +147,6 @@ function extractTopics(text: string): string[] {
   }
 
   if (topics.length > 0) {
-    console.log('Successfully extracted topics via capitalization:', topics);
     return topics.slice(0, 50);
   }
 
@@ -194,7 +161,6 @@ function extractTopics(text: string): string[] {
     if (topics.length >= 30) break;
   }
 
-  console.log('Final extracted topics:', topics);
   return topics.slice(0, 50);
 }
 
@@ -305,67 +271,30 @@ async function fetchSyllabusFromGoogle(params: {
 
 async function extractTextFromFiles(formData: FormData): Promise<string> {
   const extractedTexts: string[] = [];
-  
-  console.log('Starting file extraction from form data...');
-  
+
   for (const [key, value] of formData.entries()) {
-    console.log(`Processing form entry: ${key}, type: ${value instanceof File ? value.type : 'not a file'}`);
-    
     if (key.startsWith('file_') && value instanceof File) {
-      console.log(`Found file: ${value.name}, size: ${value.size}, type: ${value.type}`);
-      
       try {
         if (value.type === 'application/pdf') {
-          console.log(`Extracting PDF: ${value.name}`);
-          const buffer = await value.arrayBuffer();
-          const text = await extractTextFromPDF(buffer);
-          if (text && text.trim().length > 0) {
-            extractedTexts.push(text);
-            console.log(`PDF extracted successfully: ${value.name}, text length: ${text.length}`);
-          } else {
-            console.warn(`PDF extraction returned empty text for: ${value.name}`);
-          }
+          const text = await extractTextFromPDF(await value.arrayBuffer());
+          if (text.trim()) extractedTexts.push(text);
         } else if (value.type === 'text/plain') {
-          console.log(`Extracting text file: ${value.name}`);
           const text = await value.text();
-          if (text && text.trim().length > 0) {
-            extractedTexts.push(text);
-            console.log(`Text file extracted: ${value.name}, length: ${text.length}`);
-          }
+          if (text.trim()) extractedTexts.push(text);
         } else if (value.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
-          console.log(`Extracting DOCX: ${value.name}`);
-          const buffer = await value.arrayBuffer();
-          const text = await extractTextFromDocx(buffer);
-          if (text && text.trim().length > 0) {
-            extractedTexts.push(text);
-            console.log(`DOCX extracted successfully: ${value.name}, text length: ${text.length}`);
-          } else {
-            console.warn(`DOCX extraction returned empty text for: ${value.name}`);
-          }
-        } else if (value.type.includes('word') || value.type === 'application/msword') {
-          console.warn(`Unsupported file type (legacy .doc): ${value.type}`);
+          const text = await extractTextFromDocx(await value.arrayBuffer());
+          if (text.trim()) extractedTexts.push(text);
         } else if (value.type.startsWith('image/')) {
-          console.log(`Image file detected: ${value.name}. Starting OCR extraction...`);
-          const buffer = await value.arrayBuffer();
-          const text = await extractTextFromImage(buffer, value.name);
-          if (text && text.trim().length > 0) {
-            extractedTexts.push(text);
-            console.log(`Image OCR extracted successfully: ${value.name}, text length: ${text.length}`);
-          } else {
-            console.warn(`Image OCR extraction returned empty text for: ${value.name}`);
-          }
-        } else {
-          console.warn(`Unsupported file type: ${value.type}`);
+          const text = await extractTextFromImage(await value.arrayBuffer(), value.name);
+          if (text.trim()) extractedTexts.push(text);
         }
       } catch (err) {
         console.error(`Error processing file ${value.name}:`, err instanceof Error ? err.message : String(err));
       }
     }
   }
-  
-  const finalText = extractedTexts.join('\n\n');
-  console.log(`File extraction complete. Total extracted text length: ${finalText.length}`);
-  return finalText;
+
+  return extractedTexts.join('\n\n');
 }
 
 export async function POST(request: Request) {
@@ -375,37 +304,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized - Please sign in first' }, { status: 401 });
     }
 
-    const origin = request.headers.get('origin') || process.env.NEXTAUTH_URL || 'http://localhost:3000';
+    const reqUrl = new URL(request.url);
+    const origin = `${reqUrl.protocol}//${reqUrl.host}`;
     const formData = await request.formData();
-    
+
     const institution = formData.get('institution') as string;
     const courseCode = formData.get('courseCode') as string;
     const semester = formData.get('semester') as string;
     let syllabus = formData.get('syllabus') as string;
 
-    console.log('\n===== SYLLABUS UPLOAD =====');
-    console.log('Institution:', institution);
-    console.log('Course Code:', courseCode);
-    console.log('Semester:', semester);
-    console.log('Manual text input length:', syllabus?.length || 0);
-
-    // Extract text from uploaded files
     const fileText = await extractTextFromFiles(formData);
-    console.log('Extracted file text length:', fileText.length);
-    
+
     if (fileText && fileText.trim().length > 0) {
       syllabus = syllabus ? `${syllabus}\n\n${fileText}` : fileText;
-      console.log('Using extracted file content. Total syllabus length:', syllabus.length);
     } else if (syllabus && syllabus.trim().length > 0) {
-      console.log('Using manual text input. Length:', syllabus.length);
     } else {
-      console.warn('No file or manual text provided');
     }
 
     const googleText = await fetchSyllabusFromGoogle({ institution, courseCode, semester });
     if (googleText && googleText.trim().length > 0) {
       syllabus = syllabus ? `${syllabus}\n\n${googleText}` : googleText;
-      console.log('Added Google search results. Total length:', syllabus.length);
     }
 
     if (!syllabus || syllabus.trim().length === 0) {
@@ -417,8 +335,6 @@ export async function POST(request: Request) {
 
     await connectToDatabase();
 
-    console.log('Final syllabus content length:', syllabus.length);
-    console.log('First 500 chars:', syllabus.substring(0, 500));
 
     const record = await Syllabus.create({
       userId: session.user.id,
@@ -429,8 +345,6 @@ export async function POST(request: Request) {
     });
 
     const topics = extractTopics(syllabus);
-    console.log('Extracted topics count:', topics.length);
-    console.log('Topics:', topics);
     
     if (topics.length === 0) {
       console.error('ERROR: No topics could be extracted from syllabus');
@@ -545,8 +459,6 @@ export async function POST(request: Request) {
       coveragePercentage: topics.length > 0 ? Math.round((coveredTopics / topics.length) * 100) : 0,
     };
 
-    console.log('Playlist created successfully with', topics.length, 'topics');
-    console.log('===== END SYLLABUS UPLOAD =====\n');
 
     return NextResponse.json({ 
       playlistId: String(playlist._id), 
