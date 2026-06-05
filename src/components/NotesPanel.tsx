@@ -73,13 +73,13 @@ export default function NotesPanel({ videoUrl, topic }: { videoUrl: string; topi
   };
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 mt-4">
+    <div className="bg-white border border-gray-200 rounded-lg p-4 mt-4">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className="w-full flex items-center justify-between mb-3 hover:text-blue-400 transition-colors"
+        className="w-full flex items-center justify-between mb-3 hover:text-blue-600 transition-colors"
       >
         <div className="flex items-center gap-2">
-          <Icon.File className="w-5 h-5 text-yellow-400" />
+          <Icon.File className="w-5 h-5 text-amber-600" />
           <span className="font-medium">📝 Notes ({notes.length})</span>
         </div>
         <Icon.ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
@@ -87,18 +87,18 @@ export default function NotesPanel({ videoUrl, topic }: { videoUrl: string; topi
 
       {isExpanded && (
         <div className="space-y-3">
-          <div className="bg-zinc-800/50 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <textarea
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder="Add a note to help you understand this topic better..."
               rows={3}
-              className="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded text-white text-sm placeholder-zinc-500"
+              className="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded text-gray-900 text-sm placeholder-zinc-500"
             />
             <button
               onClick={handleSaveNote}
               disabled={isLoading || !newNote.trim()}
-              className="mt-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+              className="mt-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-gray-900 rounded text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? 'Saving...' : 'Save Note'}
             </button>
@@ -107,17 +107,17 @@ export default function NotesPanel({ videoUrl, topic }: { videoUrl: string; topi
           {notes.length > 0 && (
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {notes.map((note) => (
-                <div key={note.id} className="bg-yellow-950/30 border border-yellow-800/50 rounded p-2.5 text-sm">
+                <div key={note.id} className="bg-amber-50 border border-amber-200 rounded p-2.5 text-sm">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-yellow-200 flex-1">{note.content}</p>
+                    <p className="text-amber-600 flex-1">{note.content}</p>
                     <button
                       onClick={() => handleDeleteNote(note.id)}
-                      className="text-zinc-500 hover:text-red-400 shrink-0"
+                      className="text-gray-400 hover:text-red-600 shrink-0"
                     >
                       <Icon.Times className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <p className="text-xs text-zinc-500 mt-1">
+                  <p className="text-xs text-gray-400 mt-1">
                     {new Date(note.createdAt).toLocaleDateString()} {new Date(note.createdAt).toLocaleTimeString()}
                   </p>
                 </div>

@@ -57,15 +57,15 @@ export default function AIWorkflowPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-black py-12 px-4">
+    <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <a href="/" className="text-blue-400 hover:text-blue-300 text-sm mb-4 inline-flex items-center gap-1.5">
+          <a href="/" className="text-blue-600 hover:text-blue-300 text-sm mb-4 inline-flex items-center gap-1.5">
             <Icon.ChevronLeft className="w-3 h-3" /> Back to LearnWave
           </a>
-          <h1 className="text-4xl font-bold text-white mb-4 flex items-center justify-center gap-2">
-            <Icon.Robot className="w-7 h-7 text-blue-400" /> AI Course Building Workflow
+          <h1 className="text-4xl font-bold text-gray-900 mb-4 flex items-center justify-center gap-2">
+            <Icon.Robot className="w-7 h-7 text-blue-600" /> AI Course Building Workflow
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Step-by-step guide with exact prompts to use at each stage of AI-powered course creation.
@@ -75,13 +75,13 @@ export default function AIWorkflowPage() {
 
         {/* Overview */}
         <div className="bg-blue-900/30 border border-blue-700 rounded-xl p-6 mb-8">
-          <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-            <Icon.List className="w-5 h-5 text-blue-400" /> Workflow Overview
+          <h2 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+            <Icon.List className="w-5 h-5 text-blue-600" /> Workflow Overview
           </h2>
           <div className="grid md:grid-cols-5 gap-4">
             {workflowSteps.map((step) => (
               <div key={step.step} className="text-center">
-                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold mx-auto mb-2">
+                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-gray-900 font-bold mx-auto mb-2">
                   {step.step}
                 </div>
                 <p className="text-sm text-gray-300">{step.title}</p>
@@ -98,10 +98,10 @@ export default function AIWorkflowPage() {
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
+                      <span className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-gray-900 font-bold text-sm">
                         {step.step}
                       </span>
-                      <h3 className="text-xl font-bold text-white">{step.title}</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{step.title}</h3>
                     </div>
                     <p className="text-gray-400">{step.description}</p>
                   </div>
@@ -118,7 +118,7 @@ export default function AIWorkflowPage() {
                     onClick={() => copyToClipboard(step.prompt, `step-${step.step}`)}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
                       copiedPrompt === `step-${step.step}`
-                        ? 'bg-green-600 text-white'
+                        ? 'bg-green-600 text-gray-900'
                         : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
                     }`}
                   >
@@ -149,94 +149,94 @@ export default function AIWorkflowPage() {
 
         {/* Best Practices */}
         <div className="mt-12 bg-gray-900 rounded-xl border border-gray-800 p-6">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-            <Icon.CheckCircle className="w-5 h-5 text-green-400" /> Best Practices & Edge Cases
+          <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+            <Icon.CheckCircle className="w-5 h-5 text-emerald-600" /> Best Practices & Edge Cases
           </h2>
           
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-lg font-semibold text-white mb-3">Video Validation</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Video Validation</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-green-400">•</span>
+                  <span className="text-emerald-600">•</span>
                   Always verify video links before course launch
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-green-400">•</span>
+                  <span className="text-emerald-600">•</span>
                   YouTube videos may become unavailable - have backups
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-green-400">•</span>
+                  <span className="text-emerald-600">•</span>
                   Check video upload dates for outdated content
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-green-400">•</span>
+                  <span className="text-emerald-600">•</span>
                   Prioritize channels with consistent content
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-white mb-3">Quiz Quality</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Quiz Quality</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-400">•</span>
+                  <span className="text-amber-600">•</span>
                   Manually review ALL code examples for syntax errors
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-400">•</span>
+                  <span className="text-amber-600">•</span>
                   Test code snippets in a compiler before publishing
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-400">•</span>
+                  <span className="text-amber-600">•</span>
                   Ensure difficulty progression (beginner → advanced)
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-400">•</span>
+                  <span className="text-amber-600">•</span>
                   Avoid ambiguous or trick questions
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-white mb-3">Learning Objectives</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Learning Objectives</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400">•</span>
+                  <span className="text-blue-600">•</span>
                   Each lesson should have ONE clear, measurable objective
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400">•</span>
+                  <span className="text-blue-600">•</span>
                   Videos must directly support the objective
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400">•</span>
+                  <span className="text-blue-600">•</span>
                   Quiz questions must test the objective
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-blue-400">•</span>
+                  <span className="text-blue-600">•</span>
                   Use action verbs: "Understand", "Apply", "Create"
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-white mb-3">Audience Considerations</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Audience Considerations</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-purple-400">•</span>
+                  <span className="text-purple-600">•</span>
                   Include basic questions for complete beginners
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-purple-400">•</span>
+                  <span className="text-purple-600">•</span>
                   Add challenging questions for undergraduates
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-purple-400">•</span>
+                  <span className="text-purple-600">•</span>
                   Explanations should teach, not just confirm
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-purple-400">•</span>
+                  <span className="text-purple-600">•</span>
                   Reference video timestamps in explanations
                 </li>
               </ul>
@@ -246,23 +246,23 @@ export default function AIWorkflowPage() {
 
         {/* Platform Integration */}
         <div className="mt-8 bg-gray-900 rounded-xl border border-gray-800 p-6">
-          <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-            <Icon.Cog className="w-5 h-5 text-zinc-300" /> Platform Integration Options
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <Icon.Cog className="w-5 h-5 text-gray-700" /> Platform Integration Options
           </h2>
           <p className="text-gray-400 mb-4">
             After generating content with AI, assemble your course on one of these platforms:
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-gray-800 rounded-lg p-4">
-              <h3 className="font-semibold text-white mb-2">Teachable</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Teachable</h3>
               <p className="text-gray-400 text-sm">Best for selling courses. Supports video embedding and quizzes.</p>
             </div>
             <div className="bg-gray-800 rounded-lg p-4">
-              <h3 className="font-semibold text-white mb-2">Moodle</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Moodle</h3>
               <p className="text-gray-400 text-sm">Open-source LMS. Great for academic institutions with full quiz support.</p>
             </div>
             <div className="bg-gray-800 rounded-lg p-4">
-              <h3 className="font-semibold text-white mb-2">Notion + Typeform</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Notion + Typeform</h3>
               <p className="text-gray-400 text-sm">Lightweight option. Notion for content, Typeform for quizzes.</p>
             </div>
           </div>

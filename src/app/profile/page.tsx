@@ -132,18 +132,18 @@ export default function ProfilePage() {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-sm text-zinc-400">Loading profile...</div>
+      <div className="min-h-screen bg-gray-50 text-gray-900 flex items-center justify-center">
+        <div className="text-sm text-gray-500">Loading profile...</div>
       </div>
     );
   }
 
   if (status === 'unauthenticated') {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center px-6">
-        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 text-center max-w-md">
+      <div className="min-h-screen bg-gray-50 text-gray-900 flex items-center justify-center px-6">
+        <div className="bg-white border border-gray-200 rounded-xl p-6 text-center max-w-md">
           <h1 className="text-2xl font-bold mb-2">Sign in required</h1>
-          <p className="text-zinc-400 text-sm mb-4">Sign in to edit your profile.</p>
+          <p className="text-gray-500 text-sm mb-4">Sign in to edit your profile.</p>
           <Link href="/auth/signin" className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black rounded-lg font-medium">
             <Icon.User className="w-4 h-4" /> Sign in
           </Link>
@@ -153,42 +153,42 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <header className="border-b border-zinc-800">
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="border-b border-gray-200">
         <div className="max-w-3xl mx-auto px-6 py-6">
-          <Link href="/dashboard" className="text-zinc-400 hover:text-white text-sm mb-2 inline-flex items-center gap-1.5">
+          <Link href="/dashboard" className="text-gray-500 hover:text-gray-900 text-sm mb-2 inline-flex items-center gap-1.5">
             <Icon.ChevronLeft className="w-3 h-3" /> Back to Dashboard
           </Link>
           <h1 className="text-3xl font-bold flex items-center gap-3">
-            <Icon.User className="w-7 h-7 text-blue-400" /> Edit Profile
+            <Icon.User className="w-7 h-7 text-blue-600" /> Edit Profile
           </h1>
-          <p className="text-zinc-400 mt-2">Update your personal and academic details</p>
+          <p className="text-gray-500 mt-2">Update your personal and academic details</p>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-4 md:px-6 py-12">
         {success && (
-          <div className="mb-6 bg-green-950/40 border border-green-800 rounded-lg p-4 text-sm text-green-200">
+          <div className="mb-6 bg-green-950/40 border border-emerald-200 rounded-lg p-4 text-sm text-green-200">
             ✓ Profile updated successfully!
           </div>
         )}
 
         {errors.submit && (
-          <div className="mb-6 bg-red-950/40 border border-red-800 rounded-lg p-4 text-sm text-red-200">
+          <div className="mb-6 bg-red-950/40 border border-red-200 rounded-lg p-4 text-sm text-red-200">
             {errors.submit}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-zinc-900 border border-zinc-800 rounded-lg p-8 space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-lg p-8 space-y-6">
           {/* Basic Information */}
           <section>
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon.User className="w-4 h-4 text-blue-400" /> Basic Information
+              <Icon.User className="w-4 h-4 text-blue-600" /> Basic Information
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">
-                  Full Name <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Full Name <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -196,16 +196,16 @@ export default function ProfilePage() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="John Doe"
-                  className={`w-full bg-zinc-800 border ${
-                    errors.name ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.name ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
                 />
-                {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
+                {errors.name && <p className="text-red-600 text-xs mt-1">{errors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">
-                  Email Address <span className="text-red-500">*</span>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Email Address <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="email"
@@ -213,11 +213,11 @@ export default function ProfilePage() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="john@example.com"
-                  className={`w-full bg-zinc-800 border ${
-                    errors.email ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.email ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
                 />
-                {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+                {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email}</p>}
               </div>
             </div>
           </section>
@@ -225,38 +225,38 @@ export default function ProfilePage() {
           {/* Academic Information */}
           <section>
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon.BookOpen className="w-4 h-4 text-purple-400" /> Academic Information
+              <Icon.BookOpen className="w-4 h-4 text-purple-600" /> Academic Information
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">University / Institution</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">University / Institution</label>
                 <input
                   type="text"
                   name="institution"
                   value={formData.institution}
                   onChange={handleChange}
                   placeholder="Stanford University"
-                  className={`w-full bg-zinc-800 border ${
-                    errors.institution ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.institution ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
                 />
-                {errors.institution && <p className="text-red-400 text-xs mt-1">{errors.institution}</p>}
+                {errors.institution && <p className="text-red-600 text-xs mt-1">{errors.institution}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Major / Field of Study</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Major / Field of Study</label>
                 <input
                   type="text"
                   name="major"
                   value={formData.major}
                   onChange={handleChange}
                   placeholder="Computer Science"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Expected Graduation Year</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Expected Graduation Year</label>
                 <input
                   type="number"
                   name="graduation_year"
@@ -265,11 +265,11 @@ export default function ProfilePage() {
                   placeholder={String(new Date().getFullYear() + 1)}
                   min={new Date().getFullYear()}
                   max={new Date().getFullYear() + 10}
-                  className={`w-full bg-zinc-800 border ${
-                    errors.graduation_year ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.graduation_year ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
                 />
-                {errors.graduation_year && <p className="text-red-400 text-xs mt-1">{errors.graduation_year}</p>}
+                {errors.graduation_year && <p className="text-red-600 text-xs mt-1">{errors.graduation_year}</p>}
               </div>
             </div>
           </section>
@@ -277,38 +277,38 @@ export default function ProfilePage() {
           {/* Personal Details */}
           <section>
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Icon.MapMarker className="w-4 h-4 text-green-400" /> Personal Details
+              <Icon.MapMarker className="w-4 h-4 text-emerald-600" /> Personal Details
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Location</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
                 <input
                   type="text"
                   name="location"
                   value={formData.location}
                   onChange={handleChange}
                   placeholder="San Francisco, CA"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Phone Number</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+1 (555) 123-4567"
-                  className={`w-full bg-zinc-800 border ${
-                    errors.phone ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.phone ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500`}
                 />
-                {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
+                {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-2">Bio</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Bio</label>
                 <textarea
                   name="bio"
                   value={formData.bio}
@@ -316,12 +316,12 @@ export default function ProfilePage() {
                   placeholder="Tell us about yourself..."
                   rows={4}
                   maxLength={500}
-                  className={`w-full bg-zinc-800 border ${
-                    errors.bio ? 'border-red-500' : 'border-zinc-700'
-                  } rounded-lg px-4 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 resize-none`}
+                  className={`w-full bg-gray-100 border ${
+                    errors.bio ? 'border-red-500' : 'border-gray-300'
+                  } rounded-lg px-4 py-2 text-gray-900 placeholder-zinc-500 focus:outline-none focus:border-blue-500 resize-none`}
                 />
-                <p className="text-zinc-500 text-xs mt-1">{formData.bio.length}/500 characters</p>
-                {errors.bio && <p className="text-red-400 text-xs mt-1">{errors.bio}</p>}
+                <p className="text-gray-400 text-xs mt-1">{formData.bio.length}/500 characters</p>
+                {errors.bio && <p className="text-red-600 text-xs mt-1">{errors.bio}</p>}
               </div>
             </div>
           </section>
@@ -331,13 +331,13 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-700 text-white rounded-lg py-2 font-medium transition-colors"
+              className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 text-gray-900 rounded-lg py-2 font-medium transition-colors"
             >
               {loading ? 'Saving...' : 'Save Changes'}
             </button>
             <Link
               href="/dashboard"
-              className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg py-2 font-medium text-center transition-colors"
+              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-900 rounded-lg py-2 font-medium text-center transition-colors"
             >
               Cancel
             </Link>

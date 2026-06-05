@@ -33,19 +33,19 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
   }, [activeLesson]);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-gray-50 text-gray-900">
       {/* Header */}
-      <header className="border-b border-zinc-800 px-6 py-4">
+      <header className="border-b border-gray-200 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div>
             <button
               onClick={onBack}
-              className="text-zinc-400 hover:text-white text-sm mb-2 flex items-center gap-2"
+              className="text-gray-500 hover:text-gray-900 text-sm mb-2 flex items-center gap-2"
             >
               <Icon.ChevronLeft className="w-3 h-3" /> Back to LearnWave
             </button>
             <h1 className="text-2xl font-semibold">{course.title}</h1>
-            <p className="text-zinc-400 text-sm mt-1 flex items-center gap-4">
+            <p className="text-gray-500 text-sm mt-1 flex items-center gap-4">
               <span className="flex items-center gap-1.5">
                 <Icon.Book className="w-3.5 h-3.5" />
                 {course.totalChapters} Chapters
@@ -63,7 +63,7 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
           <div className="text-right">
             <a
               href="/dsa-workflow"
-              className="text-zinc-400 hover:text-white text-sm flex items-center gap-1.5"
+              className="text-gray-500 hover:text-gray-900 text-sm flex items-center gap-1.5"
             >
               View AI Workflow <Icon.AngleRight className="w-3 h-3" />
             </a>
@@ -73,8 +73,8 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
 
       <div className="max-w-7xl mx-auto flex">
         {/* Sidebar - Chapter Navigation */}
-        <aside className="w-72 border-r border-zinc-800 min-h-[calc(100vh-80px)] p-4 overflow-y-auto">
-          <h2 className="text-sm font-medium text-zinc-400 uppercase tracking-wide mb-4 flex items-center gap-2">
+        <aside className="w-72 border-r border-gray-200 min-h-[calc(100vh-80px)] p-4 overflow-y-auto">
+          <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-4 flex items-center gap-2">
             <Icon.Sitemap className="w-3.5 h-3.5" /> Chapters
           </h2>
           <nav className="space-y-1">
@@ -87,11 +87,11 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
                   }}
                   className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                     activeChapter === chapter.id
-                      ? 'bg-zinc-800 text-white'
-                      : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                      ? 'bg-gray-100 text-gray-900'
+                      : 'text-gray-500 hover:text-gray-900 hover:bg-white'
                   }`}
                 >
-                  <span className="text-zinc-500 mr-2">{chapter.number}.</span>
+                  <span className="text-gray-400 mr-2">{chapter.number}.</span>
                   {chapter.title}
                 </button>
                 
@@ -104,8 +104,8 @@ export default function DSACourseViewer({ course, onBack }: DSACourseViewerProps
                         onClick={() => setActiveLesson(lesson.id)}
                         className={`w-full text-left px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-2 ${
                           activeLesson === lesson.id
-                            ? 'bg-zinc-700 text-white'
-                            : 'text-zinc-500 hover:text-zinc-300'
+                            ? 'bg-gray-200 text-gray-900'
+                            : 'text-gray-400 hover:text-gray-700'
                         }`}
                       >
                         <Icon.CaretRight className="w-2 h-2" />
@@ -160,39 +160,39 @@ function ChapterOverview({
   return (
     <div>
       <div className="mb-8">
-        <span className="text-zinc-500 text-sm flex items-center gap-1.5">
+        <span className="text-gray-400 text-sm flex items-center gap-1.5">
           <Icon.Folder className="w-3.5 h-3.5" /> Chapter {chapter.number}
         </span>
         <h2 className="text-3xl font-bold mt-1">{chapter.title}</h2>
-        <p className="text-zinc-400 mt-3 text-lg">{chapter.description}</p>
+        <p className="text-gray-500 mt-3 text-lg">{chapter.description}</p>
       </div>
 
       <div className="grid md:grid-cols-3 gap-4 mb-8">
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
-          <p className="text-zinc-500 text-sm flex items-center gap-1.5">
+        <div className="bg-white border border-gray-200 rounded-lg p-4">
+          <p className="text-gray-400 text-sm flex items-center gap-1.5">
             <Icon.Clock className="w-3.5 h-3.5" /> Estimated Time
           </p>
           <p className="text-xl font-semibold mt-1">{chapter.totalEstimatedTime}</p>
         </div>
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
-          <p className="text-zinc-500 text-sm flex items-center gap-1.5">
+        <div className="bg-white border border-gray-200 rounded-lg p-4">
+          <p className="text-gray-400 text-sm flex items-center gap-1.5">
             <Icon.ListOl className="w-3.5 h-3.5" /> Lessons
           </p>
           <p className="text-xl font-semibold mt-1">{chapter.lessons.length}</p>
         </div>
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
-          <p className="text-zinc-500 text-sm flex items-center gap-1.5">
+        <div className="bg-white border border-gray-200 rounded-lg p-4">
+          <p className="text-gray-400 text-sm flex items-center gap-1.5">
             <Icon.Link className="w-3.5 h-3.5" /> Prerequisites
           </p>
-          <p className="text-sm mt-1 text-zinc-300">{chapter.prerequisites.join(', ')}</p>
+          <p className="text-sm mt-1 text-gray-700">{chapter.prerequisites.join(', ')}</p>
         </div>
       </div>
 
       <div className="mb-8">
         <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-          <Icon.Briefcase className="w-4 h-4 text-blue-400" /> Real-World Context
+          <Icon.Briefcase className="w-4 h-4 text-blue-600" /> Real-World Context
         </h3>
-        <p className="text-zinc-400">{chapter.realWorldOverview}</p>
+        <p className="text-gray-500">{chapter.realWorldOverview}</p>
       </div>
 
       <div>
@@ -204,18 +204,18 @@ function ChapterOverview({
             <button
               key={lesson.id}
               onClick={() => onSelectLesson(lesson.id)}
-              className="w-full text-left bg-zinc-900 border border-zinc-800 rounded-lg p-4 hover:border-zinc-700 transition-colors"
+              className="w-full text-left bg-white border border-gray-200 rounded-lg p-4 hover:border-gray-300 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-zinc-500 text-sm flex items-center gap-1.5">
+                  <span className="text-gray-400 text-sm flex items-center gap-1.5">
                     <Icon.PlayCircle className="w-3.5 h-3.5" /> Lesson {idx + 1}
                   </span>
                   <h4 className="text-lg font-medium">{lesson.title}</h4>
-                  <p className="text-zinc-400 text-sm mt-1">{lesson.description}</p>
+                  <p className="text-gray-500 text-sm mt-1">{lesson.description}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-zinc-500 text-sm flex items-center gap-1.5">
+                  <span className="text-gray-400 text-sm flex items-center gap-1.5">
                     <Icon.Hourglass className="w-3.5 h-3.5" />
                     {lesson.estimatedTime.total}
                   </span>
@@ -263,34 +263,34 @@ function LessonContent({
       {/* Lesson Header */}
       <div className="mb-6">
         <h2 className="text-2xl font-bold">{lesson.title}</h2>
-        <p className="text-zinc-400 mt-2">{lesson.description}</p>
+        <p className="text-gray-500 mt-2">{lesson.description}</p>
         
         {/* Time Estimates */}
         <div className="flex gap-4 mt-4 text-sm">
-          <span className="text-zinc-500 flex items-center gap-1.5">
-            <Icon.Video className="w-3.5 h-3.5 text-blue-400" />
-            Video: <span className="text-zinc-300">{lesson.estimatedTime.video}</span>
+          <span className="text-gray-400 flex items-center gap-1.5">
+            <Icon.Video className="w-3.5 h-3.5 text-blue-600" />
+            Video: <span className="text-gray-700">{lesson.estimatedTime.video}</span>
           </span>
-          <span className="text-zinc-500 flex items-center gap-1.5">
-            <Icon.LaptopCode className="w-3.5 h-3.5 text-green-400" />
-            Practice: <span className="text-zinc-300">{lesson.estimatedTime.practice}</span>
+          <span className="text-gray-400 flex items-center gap-1.5">
+            <Icon.LaptopCode className="w-3.5 h-3.5 text-emerald-600" />
+            Practice: <span className="text-gray-700">{lesson.estimatedTime.practice}</span>
           </span>
-          <span className="text-zinc-500 flex items-center gap-1.5">
-            <Icon.Clock className="w-3.5 h-3.5 text-yellow-400" />
-            Total: <span className="text-zinc-300">{lesson.estimatedTime.total}</span>
+          <span className="text-gray-400 flex items-center gap-1.5">
+            <Icon.Clock className="w-3.5 h-3.5 text-amber-600" />
+            Total: <span className="text-gray-700">{lesson.estimatedTime.total}</span>
           </span>
         </div>
       </div>
 
       {/* Learning Objectives */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 mb-6">
-        <h3 className="text-sm font-medium text-zinc-400 uppercase tracking-wide mb-3 flex items-center gap-2">
+      <div className="bg-white border border-gray-200 rounded-lg p-4 mb-6">
+        <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
           <Icon.GraduationCap className="w-4 h-4" /> Learning Objectives
         </h3>
         <ul className="space-y-2">
           {lesson.objectives.map((obj, idx) => (
-            <li key={idx} className="flex items-start gap-2 text-zinc-300">
-              <Icon.CheckCircle className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+            <li key={idx} className="flex items-start gap-2 text-gray-700">
+              <Icon.CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
               {obj}
             </li>
           ))}
@@ -298,9 +298,9 @@ function LessonContent({
       </div>
 
       {/* Real-World Context */}
-      <div className="bg-zinc-900/50 border-l-2 border-blue-500 pl-4 py-2 mb-6">
-        <p className="text-sm text-zinc-400">
-          <span className="font-medium text-blue-400 flex items-center gap-1.5 mb-1">
+      <div className="bg-gray-50 border-l-2 border-blue-500 pl-4 py-2 mb-6">
+        <p className="text-sm text-gray-500">
+          <span className="font-medium text-blue-600 flex items-center gap-1.5 mb-1">
             <Icon.Briefcase className="w-3.5 h-3.5" /> Real-World Context
           </span>
           {lesson.realWorldContext}
@@ -308,7 +308,7 @@ function LessonContent({
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-zinc-800 mb-6">
+      <div className="border-b border-gray-200 mb-6">
         <div className="flex gap-1">
           {tabs.map((tab) => (
             <button
@@ -316,8 +316,8 @@ function LessonContent({
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-4 py-2 text-sm font-medium transition-colors flex items-center gap-2 ${
                 activeTab === tab.id
-                  ? 'text-white border-b-2 border-white'
-                  : 'text-zinc-400 hover:text-zinc-200'
+                  ? 'text-gray-900 border-b-2 border-white'
+                  : 'text-gray-500 hover:text-gray-800'
               }`}
             >
               {tab.icon}
@@ -340,7 +340,7 @@ function LessonContent({
               }),
             }).catch(() => undefined)
           }
-          className="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-3 py-1.5 rounded flex items-center gap-1"
+          className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded flex items-center gap-1"
         >
           <Icon.CheckCircle className="w-3.5 h-3.5" /> Mark complete
         </button>
@@ -381,9 +381,9 @@ function LessonContent({
 // Content Tab
 function ContentTab({ content }: { content: string }) {
   return (
-    <div className="prose prose-invert max-w-none">
+    <div className="prose prose max-w-none">
       <div 
-        className="text-zinc-300 leading-relaxed"
+        className="text-gray-700 leading-relaxed"
         dangerouslySetInnerHTML={{ __html: formatMarkdown(content) }}
       />
     </div>
@@ -417,7 +417,7 @@ function CodeTab({
             className={`px-3 py-1.5 text-sm rounded transition-colors ${
               selectedLanguage === lang
                 ? 'bg-white text-black'
-                : 'bg-zinc-800 text-zinc-400 hover:text-white'
+                : 'bg-gray-100 text-gray-500 hover:text-gray-900'
             }`}
           >
             {lang}
@@ -428,41 +428,41 @@ function CodeTab({
       {/* Code Example */}
       {currentExample && (
         <div className="mb-6">
-          <h4 className="text-sm font-medium text-zinc-400 mb-2 flex items-center gap-2">
-            <Icon.Code className="w-4 h-4 text-green-400" /> Implementation
+          <h4 className="text-sm font-medium text-gray-500 mb-2 flex items-center gap-2">
+            <Icon.Code className="w-4 h-4 text-emerald-600" /> Implementation
           </h4>
-          <pre className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 overflow-x-auto">
-            <code className="text-sm text-green-400 whitespace-pre">{currentExample.code}</code>
+          <pre className="bg-white border border-gray-200 rounded-lg p-4 overflow-x-auto">
+            <code className="text-sm text-emerald-600 whitespace-pre">{currentExample.code}</code>
           </pre>
-          <p className="text-zinc-400 text-sm mt-2">{currentExample.explanation}</p>
+          <p className="text-gray-500 text-sm mt-2">{currentExample.explanation}</p>
         </div>
       )}
 
       {/* Common Mistake */}
       {currentMistake && (
         <div>
-          <h4 className="text-sm font-medium text-red-400 mb-2 flex items-center gap-2">
+          <h4 className="text-sm font-medium text-red-600 mb-2 flex items-center gap-2">
             <Icon.Warning className="w-4 h-4" /> Common Mistake
           </h4>
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <p className="text-xs text-red-400 mb-1 flex items-center gap-1">
+              <p className="text-xs text-red-600 mb-1 flex items-center gap-1">
                 <Icon.TimesCircle className="w-3 h-3" /> Wrong
               </p>
-              <pre className="bg-red-950/30 border border-red-900/50 rounded-lg p-3 overflow-x-auto">
-                <code className="text-sm text-red-300 whitespace-pre">{currentMistake.wrongCode}</code>
+              <pre className="bg-red-50 border border-red-200 rounded-lg p-3 overflow-x-auto">
+                <code className="text-sm text-red-600 whitespace-pre">{currentMistake.wrongCode}</code>
               </pre>
             </div>
             <div>
-              <p className="text-xs text-green-400 mb-1 flex items-center gap-1">
+              <p className="text-xs text-emerald-600 mb-1 flex items-center gap-1">
                 <Icon.CheckCircle className="w-3 h-3" /> Correct
               </p>
-              <pre className="bg-green-950/30 border border-green-900/50 rounded-lg p-3 overflow-x-auto">
-                <code className="text-sm text-green-300 whitespace-pre">{currentMistake.correctCode}</code>
+              <pre className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 overflow-x-auto">
+                <code className="text-sm text-emerald-600 whitespace-pre">{currentMistake.correctCode}</code>
               </pre>
             </div>
           </div>
-          <p className="text-zinc-400 text-sm mt-3">{currentMistake.explanation}</p>
+          <p className="text-gray-500 text-sm mt-3">{currentMistake.explanation}</p>
         </div>
       )}
     </div>
@@ -474,7 +474,7 @@ function VideosTab({ videos }: { videos: DSALesson['youtubeVideos'] }) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       {videos.map((video, idx) => (
-        <div key={idx} className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+        <div key={idx} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
           <div className="aspect-video">
             <iframe
               src={`https://www.youtube.com/embed/${video.videoId}`}
@@ -485,48 +485,48 @@ function VideosTab({ videos }: { videos: DSALesson['youtubeVideos'] }) {
             />
           </div>
           <div className="p-4">
-            <h4 className="font-medium text-white flex items-center gap-2">
-              <Icon.PlayCircle className="w-4 h-4 text-red-500" />
+            <h4 className="font-medium text-gray-900 flex items-center gap-2">
+              <Icon.PlayCircle className="w-4 h-4 text-red-600" />
               {video.title}
             </h4>
-            <p className="text-zinc-500 text-sm mt-1 flex items-center gap-1.5">
+            <p className="text-gray-400 text-sm mt-1 flex items-center gap-1.5">
               <Icon.User className="w-3 h-3" />
               {video.channelTitle}
             </p>
             <div className="flex gap-2 mt-2 flex-wrap">
               {video.duration && (
-                <span className="text-xs bg-zinc-800 px-2 py-1 rounded flex items-center gap-1">
+                <span className="text-xs bg-gray-100 px-2 py-1 rounded flex items-center gap-1">
                   <Icon.Clock className="w-3 h-3" />
                   {video.duration}
                 </span>
               )}
               {video.level && (
                 <span className={`text-xs px-2 py-1 rounded flex items-center gap-1 ${
-                  video.level === 'beginner' ? 'bg-green-900/50 text-green-400' :
-                  video.level === 'intermediate' ? 'bg-yellow-900/50 text-yellow-400' :
-                  'bg-red-900/50 text-red-400'
+                  video.level === 'beginner' ? 'bg-emerald-50 text-emerald-600' :
+                  video.level === 'intermediate' ? 'bg-amber-50 text-amber-600' :
+                  'bg-red-50 text-red-600'
                 }`}>
                   <Icon.Signal className="w-3 h-3" />
                   {video.level}
                 </span>
               )}
               {video.language && (
-                <span className="text-xs bg-zinc-800 px-2 py-1 rounded flex items-center gap-1">
+                <span className="text-xs bg-gray-100 px-2 py-1 rounded flex items-center gap-1">
                   <Icon.Globe className="w-3 h-3" />
                   {video.language}
                 </span>
               )}
             </div>
             {video.timestamps && video.timestamps.length > 0 && (
-              <div className="mt-3 pt-3 border-t border-zinc-800">
-                <p className="text-xs text-zinc-500 mb-2 flex items-center gap-1">
+              <div className="mt-3 pt-3 border-t border-gray-200">
+                <p className="text-xs text-gray-400 mb-2 flex items-center gap-1">
                   <Icon.ListOl className="w-3 h-3" />
                   Key Timestamps:
                 </p>
                 <div className="space-y-1">
                   {video.timestamps.map((ts, i) => (
-                    <p key={i} className="text-xs text-zinc-400">
-                      <span className="text-blue-400">{ts.time}</span> - {ts.topic}
+                    <p key={i} className="text-xs text-gray-500">
+                      <span className="text-blue-600">{ts.time}</span> - {ts.topic}
                     </p>
                   ))}
                 </div>
@@ -570,17 +570,17 @@ function QuizTab({
     <div>
       {showResults && (
         <div className={`mb-6 p-4 rounded-lg ${
-          score === questions.length ? 'bg-green-900/30 border border-green-800' :
-          score >= questions.length / 2 ? 'bg-yellow-900/30 border border-yellow-800' :
-          'bg-red-900/30 border border-red-800'
+          score === questions.length ? 'bg-emerald-50 border border-emerald-200' :
+          score >= questions.length / 2 ? 'bg-amber-50 border border-amber-200' :
+          'bg-red-50 border border-red-200'
         }`}>
           <p className="text-lg font-semibold flex items-center gap-2">
             {score === questions.length ? (
-              <Icon.Trophy className="w-5 h-5 text-yellow-400" />
+              <Icon.Trophy className="w-5 h-5 text-amber-600" />
             ) : score >= questions.length / 2 ? (
-              <Icon.Star className="w-5 h-5 text-yellow-400" />
+              <Icon.Star className="w-5 h-5 text-amber-600" />
             ) : (
-              <Icon.Redo className="w-5 h-5 text-red-400" />
+              <Icon.Redo className="w-5 h-5 text-red-600" />
             )}
             Score: {score} / {questions.length} ({Math.round(score / questions.length * 100)}%)
           </p>
@@ -589,7 +589,7 @@ function QuizTab({
               setAnswers({});
               setShowResults(false);
             }}
-            className="mt-2 text-sm text-zinc-400 hover:text-white flex items-center gap-1.5"
+            className="mt-2 text-sm text-gray-500 hover:text-gray-900 flex items-center gap-1.5"
           >
             <Icon.Redo className="w-3 h-3" />
             Retry Quiz
@@ -603,19 +603,19 @@ function QuizTab({
           const isCorrect = answers[q.id] === q.correctAnswer;
 
           return (
-            <div key={q.id} className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+            <div key={q.id} className="bg-white border border-gray-200 rounded-lg p-5">
               <div className="flex items-start justify-between mb-3">
                 <p className="font-medium flex items-start gap-2">
-                  <Icon.Question className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                  <Icon.Question className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
                   <span>
-                    <span className="text-zinc-500 mr-2">Q{idx + 1}.</span>
+                    <span className="text-gray-400 mr-2">Q{idx + 1}.</span>
                     {q.question}
                   </span>
                 </p>
                 <span className={`text-xs px-2 py-1 rounded flex items-center gap-1 ${
-                  q.difficulty === 'beginner' ? 'bg-green-900/50 text-green-400' :
-                  q.difficulty === 'intermediate' ? 'bg-yellow-900/50 text-yellow-400' :
-                  'bg-red-900/50 text-red-400'
+                  q.difficulty === 'beginner' ? 'bg-emerald-50 text-emerald-600' :
+                  q.difficulty === 'intermediate' ? 'bg-amber-50 text-amber-600' :
+                  'bg-red-50 text-red-600'
                 }`}>
                   <Icon.Signal className="w-3 h-3" />
                   {q.difficulty}
@@ -627,15 +627,15 @@ function QuizTab({
                   const isSelected = answers[q.id] === optIdx;
                   const isCorrectOption = optIdx === q.correctAnswer;
                   
-                  let optionClass = 'border-zinc-700 hover:border-zinc-600';
+                  let optionClass = 'border-gray-300 hover:border-gray-300';
                   if (showResults || isAnswered) {
                     if (isCorrectOption) {
-                      optionClass = 'border-green-600 bg-green-900/20';
+                      optionClass = 'border-green-600 bg-emerald-50';
                     } else if (isSelected && !isCorrectOption) {
-                      optionClass = 'border-red-600 bg-red-900/20';
+                      optionClass = 'border-red-600 bg-red-50';
                     }
                   } else if (isSelected) {
-                    optionClass = 'border-white bg-zinc-800';
+                    optionClass = 'border-white bg-gray-100';
                   }
 
                   return (
@@ -647,20 +647,20 @@ function QuizTab({
                     >
                       {showResults || isAnswered ? (
                         isCorrectOption ? (
-                          <Icon.CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
+                          <Icon.CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
                         ) : isSelected ? (
-                          <Icon.TimesCircle className="w-4 h-4 text-red-500 shrink-0" />
+                          <Icon.TimesCircle className="w-4 h-4 text-red-600 shrink-0" />
                         ) : (
-                          <Icon.Circle className="w-4 h-4 text-zinc-600 shrink-0" />
+                          <Icon.Circle className="w-4 h-4 text-gray-400 shrink-0" />
                         )
                       ) : (
                         <span className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center ${
-                          isSelected ? 'border-white bg-white' : 'border-zinc-600'
+                          isSelected ? 'border-white bg-white' : 'border-gray-300'
                         }`}>
-                          {isSelected && <span className="w-2 h-2 bg-black rounded-full" />}
+                          {isSelected && <span className="w-2 h-2 bg-gray-50 rounded-full" />}
                         </span>
                       )}
-                      <span className="text-zinc-500 mr-2">{String.fromCharCode(65 + optIdx)}.</span>
+                      <span className="text-gray-400 mr-2">{String.fromCharCode(65 + optIdx)}.</span>
                       {option}
                     </button>
                   );
@@ -668,9 +668,9 @@ function QuizTab({
               </div>
 
               {(showResults || isAnswered) && (
-                <div className={`mt-4 p-3 rounded flex items-start gap-2 ${isCorrect ? 'bg-green-900/20' : 'bg-yellow-900/20'}`}>
-                  <Icon.InfoCircle className="w-4 h-4 mt-0.5 shrink-0 text-zinc-400" />
-                  <p className="text-sm text-zinc-300">{q.explanation}</p>
+                <div className={`mt-4 p-3 rounded flex items-start gap-2 ${isCorrect ? 'bg-emerald-50' : 'bg-yellow-900/20'}`}>
+                  <Icon.InfoCircle className="w-4 h-4 mt-0.5 shrink-0 text-gray-500" />
+                  <p className="text-sm text-gray-700">{q.explanation}</p>
                 </div>
               )}
             </div>
@@ -701,8 +701,8 @@ function QuizTab({
           disabled={!allAnswered}
           className={`mt-6 px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
             allAnswered
-              ? 'bg-white text-black hover:bg-zinc-200'
-              : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+              ? 'bg-white text-black hover:bg-gray-200'
+              : 'bg-gray-100 text-gray-400 cursor-not-allowed'
           }`}
         >
           <Icon.PaperPlane className="w-4 h-4" />
@@ -727,7 +727,7 @@ function formatMarkdown(content: string): string {
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
-        output.push(`<pre class="bg-zinc-900 border border-zinc-800 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-green-400">${escaped}</code></pre>`);
+        output.push(`<pre class="bg-white border border-gray-200 p-4 rounded-lg overflow-x-auto my-4"><code class="text-sm text-emerald-600">${escaped}</code></pre>`);
         codeLines.length = 0;
         inCodeBlock = false;
       } else {
@@ -753,20 +753,20 @@ function formatMarkdown(content: string): string {
     }
 
     if (/^### /.test(raw)) {
-      output.push(`<h3 class="text-lg font-semibold text-white mt-6 mb-3">${inlineFmt(raw.slice(4))}</h3>`);
+      output.push(`<h3 class="text-lg font-semibold text-gray-900 mt-6 mb-3">${inlineFmt(raw.slice(4))}</h3>`);
     } else if (/^## /.test(raw)) {
-      output.push(`<h2 class="text-xl font-bold text-white mt-8 mb-4">${inlineFmt(raw.slice(3))}</h2>`);
+      output.push(`<h2 class="text-xl font-bold text-gray-900 mt-8 mb-4">${inlineFmt(raw.slice(3))}</h2>`);
     } else if (/^# /.test(raw)) {
-      output.push(`<h1 class="text-2xl font-bold text-white mt-8 mb-4">${inlineFmt(raw.slice(2))}</h1>`);
+      output.push(`<h1 class="text-2xl font-bold text-gray-900 mt-8 mb-4">${inlineFmt(raw.slice(2))}</h1>`);
     } else if (/^---$/.test(raw.trim())) {
-      output.push('<hr class="border-zinc-800 my-6" />');
+      output.push('<hr class="border-gray-200 my-6" />');
     } else if (/^\|(.+)\|$/.test(raw)) {
       const cells = raw.split('|').filter(c => c.trim());
       if (!cells.some(c => /^[-\s]+$/.test(c))) {
-        output.push(`<tr>${cells.map(c => `<td class="border border-zinc-700 px-3 py-2 text-sm">${c.trim()}</td>`).join('')}</tr>`);
+        output.push(`<tr>${cells.map(c => `<td class="border border-gray-300 px-3 py-2 text-sm">${c.trim()}</td>`).join('')}</tr>`);
       }
     } else {
-      output.push(`<p class="mt-2 text-zinc-300 leading-relaxed">${inlineFmt(raw)}</p>`);
+      output.push(`<p class="mt-2 text-gray-700 leading-relaxed">${inlineFmt(raw)}</p>`);
     }
   }
 
@@ -775,6 +775,6 @@ function formatMarkdown(content: string): string {
 
 function inlineFmt(text: string): string {
   return text
-    .replace(/`([^`]+)`/g, '<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-300 text-sm">$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+    .replace(/`([^`]+)`/g, '<code class="bg-gray-100 px-1.5 py-0.5 rounded text-gray-700 text-sm">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-gray-900 font-semibold">$1</strong>');
 }

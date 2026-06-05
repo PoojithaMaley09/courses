@@ -31,12 +31,8 @@ export default function Home() {
   const [popularCourses, setPopularCourses] = useState<PopularCourse[]>([]);
   const [loadingPopular, setLoadingPopular] = useState(true);
 
-  // Fetch popular courses only for authenticated users
   useEffect(() => {
-    if (status !== 'authenticated') {
-      return;
-    }
-
+    if (status !== 'authenticated') return;
     const fetchPopularCourses = async () => {
       try {
         const response = await fetch('/api/courses/popular');
@@ -50,33 +46,22 @@ export default function Home() {
         setLoadingPopular(false);
       }
     };
-
     fetchPopularCourses();
   }, [status]);
 
-  // Avoid blank first impression while auth session is resolving
-  if (status === 'loading') {
-    return <HeroSection />;
-  }
-
-  // Show hero section for unauthenticated users
-  if (status !== 'authenticated') {
-    return <HeroSection />;
-  }
+  if (status === 'loading') return <HeroSection />;
+  if (status !== 'authenticated') return <HeroSection />;
 
   const handleGenerateCourse = async (topic: string, numberOfLessons: number, difficulty: string) => {
     setIsLoading(true);
     setError(null);
-
     try {
       const response = await fetch('/api/generate-course', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic, numberOfLessons, difficulty }),
       });
-
       const data = await response.json();
-
       if (data.success && data.course) {
         setCourse(data.course);
         setViewMode('generated-course');
@@ -97,145 +82,107 @@ export default function Home() {
     setError(null);
   };
 
-  // DSA Course View
   if (viewMode === 'dsa-course') {
-    return (
-      <DSACourseViewer 
-        course={dsaCompleteCourse} 
-        onBack={handleReset}
-      />
-    );
+    return <DSACourseViewer course={dsaCompleteCourse} onBack={handleReset} />;
   }
 
-  // Generated or C++ Course View
   if (course && (viewMode === 'cpp-course' || viewMode === 'generated-course')) {
     return (
-      <div className="min-h-screen bg-black py-12 px-4">
+      <div className="min-h-screen bg-gray-50 py-12 px-4">
         <CourseViewer course={course} onReset={handleReset} />
       </div>
     );
   }
 
-  // Home View - Minimalist Black/White Theme
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-gray-50 text-gray-900">
       {/* Header */}
-      <header className="border-b border-zinc-800 animate-fade-in-down">
-        <div className="max-w-4xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 md:px-6 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold">LearnWave</h1>
-            <p className="text-zinc-400 mt-2">Generate comprehensive educational courses with AI</p>
+            <div className="flex items-center gap-2">
+              <Icon.BookOpen className="w-5 h-5 text-blue-600" />
+              <h1 className="text-xl font-bold text-gray-900">LearnWave</h1>
+            </div>
+            <p className="text-gray-500 text-sm mt-1">Generate comprehensive educational courses with AI</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <a
-              href="/syllabus"
-              className="text-sm bg-blue-900/50 hover:bg-blue-800/50 text-blue-300 px-3 py-2 rounded-lg transition-hover button-hover"
-            >
-              <Icon.Upload className="w-4 h-4 inline mr-1" />
-              Upload Syllabus
+            <a href="/syllabus" className="text-sm bg-blue-50 hover:bg-blue-100 text-blue-600 px-3 py-2 rounded-lg transition-colors border border-blue-200 font-medium">
+              <Icon.Upload className="w-3.5 h-3.5 inline mr-1" /> Upload Syllabus
             </a>
-            <a
-              href="/notion-templates"
-              className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-2 rounded-lg transition-hover button-hover"
-            >
+            <a href="/notion-templates" className="text-sm bg-white hover:bg-gray-50 text-gray-600 px-3 py-2 rounded-lg transition-colors border border-gray-200">
               Notion Templates
             </a>
-            <a
-              href="/history"
-              className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-2 rounded-lg transition-hover button-hover"
-            >
+            <a href="/history" className="text-sm bg-white hover:bg-gray-50 text-gray-600 px-3 py-2 rounded-lg transition-colors border border-gray-200">
               History
             </a>
-            <a
-              href="/dashboard"
-              className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-2 rounded-lg transition-hover button-hover"
-            >
+            <a href="/dashboard" className="text-sm bg-white hover:bg-gray-50 text-gray-600 px-3 py-2 rounded-lg transition-colors border border-gray-200">
               Dashboard
             </a>
-            {status === 'authenticated' ? (
-              <button
-                onClick={() => signOut({ redirect: true, callbackUrl: '/' })}
-                className="text-sm bg-red-900/50 hover:bg-red-800/50 text-red-300 px-3 py-2 rounded-lg transition-hover button-hover"
-              >
-                Logout
-              </button>
-            ) : (
-              <a
-                href="/auth/signin"
-                className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-2 rounded-lg transition-hover button-hover"
-              >
-                Sign in
-              </a>
-            )}
+            <button
+              onClick={() => signOut({ redirect: true, callbackUrl: '/' })}
+              className="text-sm bg-white hover:bg-red-50 text-red-600 px-3 py-2 rounded-lg transition-colors border border-gray-200"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 md:px-6 py-12">
+      <main className="max-w-5xl mx-auto px-4 md:px-6 py-10">
         {error && (
-          <div className="mb-8 animate-fade-in-up">
-            <div className="bg-red-950/50 border border-red-800 text-red-300 px-4 py-3 rounded-lg flex items-center justify-between">
+          <div className="mb-8">
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl flex items-center justify-between text-sm">
               <span>{error}</span>
-              <button onClick={() => setError(null)} className="text-red-300 hover:text-white">
+              <button onClick={() => setError(null)} className="text-red-400 hover:text-red-600">
                 <Icon.Times className="w-4 h-4" />
               </button>
             </div>
           </div>
         )}
 
-        {/* Course Generator Form */}
-        <section className="mb-16 animate-fade-in-up stagger-item">
+        <section className="mb-14">
           <CourseGeneratorForm onGenerate={handleGenerateCourse} isLoading={isLoading} />
         </section>
 
         {/* Featured Courses */}
-        <section className="animate-fade-in-up stagger-item">
-          <h2 className="text-xl font-semibold mb-6">Featured Courses</h2>
-          
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold mb-5 text-gray-900">Featured Courses</h2>
           {loadingPopular ? (
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-5">
               {[...Array(2)].map((_, i) => (
-                <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 animate-pulse">
-                  <div className="h-6 bg-zinc-800 rounded mb-4 w-1/2"></div>
-                  <div className="h-20 bg-zinc-800 rounded mb-4"></div>
-                  <div className="h-8 bg-zinc-800 rounded"></div>
+                <div key={i} className="bg-white border border-gray-200 rounded-xl p-6 animate-pulse shadow-sm">
+                  <div className="h-5 bg-gray-200 rounded mb-4 w-1/2" />
+                  <div className="h-16 bg-gray-100 rounded mb-4" />
+                  <div className="h-9 bg-gray-200 rounded" />
                 </div>
               ))}
             </div>
           ) : popularCourses.length > 0 ? (
-            <div className="grid md:grid-cols-2 gap-6">
-              {popularCourses.slice(0, 2).map((course, index) => (
-                <div 
-                  key={course.id} 
-                  className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-hover button-hover card-enter stagger-item"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="flex items-start justify-between mb-4">
+            <div className="grid md:grid-cols-2 gap-5">
+              {popularCourses.slice(0, 2).map((course) => (
+                <div key={course.id} className="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 hover:shadow-sm transition-all">
+                  <div className="flex items-start justify-between mb-3">
                     <div>
-                      <span className="text-xs bg-orange-900/50 text-orange-400 px-2 py-1 rounded">TRENDING</span>
-                      <h3 className="text-lg font-semibold mt-2">{course.topic}</h3>
+                      <span className="text-xs bg-amber-50 text-amber-600 px-2 py-1 rounded-full font-medium border border-amber-200">TRENDING</span>
+                      <h3 className="text-base font-semibold mt-2 text-gray-900">{course.topic}</h3>
                     </div>
-                    <Icon.ChartLine className="w-6 h-6 text-orange-400" />
+                    <Icon.ChartLine className="w-5 h-5 text-amber-500" />
                   </div>
-                  <p className="text-zinc-400 text-sm mb-4">
-                    {course.language} • Popular course being studied by students
-                  </p>
+                  <p className="text-gray-500 text-sm mb-4">{course.language} &middot; Popular course</p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="text-xs bg-zinc-800 px-2 py-1 rounded">{course.viewCount} Views</span>
+                    <span className="text-xs bg-gray-100 px-2 py-1 rounded-full text-gray-600">{course.viewCount} Views</span>
                   </div>
-                  <button
-                    onClick={() => alert('Course details coming soon!')}
-                    className="w-full py-2.5 bg-zinc-800 text-white rounded-lg font-medium hover:bg-zinc-700 color-transition button-hover"
-                  >
+                  <button className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm">
                     View Course
                   </button>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center animate-fade-in-up">
-              <Icon.Lightbulb className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
-              <p className="text-zinc-400">No featured courses yet. Complete some courses to see trending content here!</p>
+            <div className="bg-white border border-gray-200 rounded-xl p-8 text-center shadow-sm">
+              <Icon.Lightbulb className="w-10 h-10 text-gray-300 mx-auto mb-3" />
+              <p className="text-gray-500 text-sm">No featured courses yet. Complete some courses to see trending content here!</p>
             </div>
           )}
         </section>
@@ -243,56 +190,36 @@ export default function Home() {
         <LanguageCourseGrid />
 
         {/* AI Workflow Section */}
-        <section className="mt-12 animate-fade-in-up stagger-item">
-          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 transition-hover button-hover">
+        <section className="mt-10">
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-              <Icon.Robot className="w-6 h-6 text-blue-400" />
+              <Icon.Robot className="w-5 h-5 text-blue-600" />
               <div>
-                <h3 className="font-semibold">AI Workflow Documentation</h3>
-                <p className="text-zinc-400 text-sm">Learn how to use AI prompts to generate similar courses</p>
+                <h3 className="font-semibold text-gray-900 text-sm">AI Workflow Documentation</h3>
+                <p className="text-gray-500 text-xs">Learn how to use AI prompts to generate similar courses</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="/workflow"
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm color-transition button-hover"
-              >
-                C++ Pointers Workflow
-              </a>
-              <a
-                href="/dsa-workflow"
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm color-transition button-hover"
-              >
-                DSA Course Workflow
-              </a>
-              <a
-                href="/course-system"
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm color-transition button-hover"
-              >
-                Universal Course System
-              </a>
-              <a
-                href="/personalization"
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm color-transition button-hover"
-              >
-                Personalization Blueprint
-              </a>
-              <a
-                href="/syllabus"
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm color-transition button-hover"
-              >
-                Syllabus Upload
-              </a>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { href: '/workflow', label: 'C++ Pointers Workflow' },
+                { href: '/dsa-workflow', label: 'DSA Course Workflow' },
+                { href: '/course-system', label: 'Universal Course System' },
+                { href: '/personalization', label: 'Personalization Blueprint' },
+                { href: '/syllabus', label: 'Syllabus Upload' },
+              ].map((link) => (
+                <a key={link.href} href={link.href} className="px-3 py-1.5 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-600 transition-colors border border-gray-200">
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-800 mt-16 animate-fade-in-up">
-        <div className="max-w-4xl mx-auto px-6 py-8 text-center text-zinc-500 text-sm">
+      <footer className="border-t border-gray-200 mt-12">
+        <div className="max-w-5xl mx-auto px-6 py-6 text-center text-gray-400 text-sm">
           <p>Powered by OpenAI & YouTube API</p>
-          <p className="mt-1">LearnWave © 2026</p>
+          <p className="mt-1">LearnWave &copy; 2026</p>
         </div>
       </footer>
     </div>

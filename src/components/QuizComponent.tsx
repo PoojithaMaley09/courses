@@ -74,17 +74,17 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
   return (
     <div className="bg-gray-800 rounded-lg p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xl font-bold text-white flex items-center gap-2">
-          <Icon.ClipboardCheck className="w-4 h-4 text-green-400" /> Quiz: {lessonTitle}
+        <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+          <Icon.ClipboardCheck className="w-4 h-4 text-emerald-600" /> Quiz: {lessonTitle}
         </h3>
         {showResults && (
           <div className="flex items-center gap-4">
-            <span className="text-lg font-semibold text-green-400">
+            <span className="text-lg font-semibold text-emerald-600">
               Score: {getScore()}/{questions.length}
             </span>
             <button
               onClick={handleResetQuiz}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white text-sm"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-gray-900 text-sm"
             >
               Retry Quiz
             </button>
@@ -100,15 +100,15 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
             onClick={() => setCurrentQuestion(index)}
             className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
               currentQuestion === index
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-gray-900'
                 : showResults
                 ? selectedAnswers[index] === questions[index].correctAnswer
-                  ? 'bg-green-600 text-white'
+                  ? 'bg-green-600 text-gray-900'
                   : selectedAnswers[index] !== undefined
-                  ? 'bg-red-600 text-white'
+                  ? 'bg-red-600 text-gray-900'
                   : 'bg-gray-700 text-gray-300'
                 : selectedAnswers[index] !== undefined
-                ? 'bg-blue-500/50 text-white'
+                ? 'bg-blue-500/50 text-gray-900'
                 : 'bg-gray-700 text-gray-300'
             }`}
           >
@@ -119,8 +119,8 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
 
       {/* Question */}
       <div className="mb-6">
-        <p className="text-lg text-white mb-4">
-          <span className="text-blue-400 font-semibold">Q{currentQuestion + 1}:</span>{' '}
+        <p className="text-lg text-gray-900 mb-4">
+          <span className="text-blue-600 font-semibold">Q{currentQuestion + 1}:</span>{' '}
           {question.question}
         </p>
 
@@ -133,12 +133,12 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
             
             if (showResults || (isAnswered && showExplanation === currentQuestion)) {
               if (isCorrectOption) {
-                optionClass = 'bg-green-900/50 border-green-500';
+                optionClass = 'bg-emerald-50 border-green-500';
               } else if (isSelected && !isCorrectOption) {
-                optionClass = 'bg-red-900/50 border-red-500';
+                optionClass = 'bg-red-50 border-red-500';
               }
             } else if (isSelected) {
-              optionClass = 'bg-blue-900/50 border-blue-500';
+              optionClass = 'bg-blue-50 border-blue-500';
             }
 
             return (
@@ -154,14 +154,14 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
                   <span className="w-6 h-6 rounded-full bg-gray-600 flex items-center justify-center text-sm font-medium">
                     {String.fromCharCode(65 + index)}
                   </span>
-                  <span className="text-white">{option}</span>
+                  <span className="text-gray-900">{option}</span>
                   {(showResults || (isAnswered && showExplanation === currentQuestion)) && isCorrectOption && (
-                    <span className="ml-auto text-green-400 flex items-center gap-1">
+                    <span className="ml-auto text-emerald-600 flex items-center gap-1">
                       <Icon.CheckCircle className="w-4 h-4" /> Correct
                     </span>
                   )}
                   {(showResults || (isAnswered && showExplanation === currentQuestion)) && isSelected && !isCorrectOption && (
-                    <span className="ml-auto text-red-400 flex items-center gap-1">
+                    <span className="ml-auto text-red-600 flex items-center gap-1">
                       <Icon.TimesCircle className="w-4 h-4" /> Incorrect
                     </span>
                   )}
@@ -174,8 +174,8 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
 
       {/* Explanation */}
       {(showResults || (isAnswered && showExplanation === currentQuestion)) && (
-        <div className={`p-4 rounded-lg mb-6 ${isCorrect ? 'bg-green-900/30' : 'bg-yellow-900/30'}`}>
-          <p className="text-sm font-medium mb-1 text-yellow-400 flex items-center gap-1">
+        <div className={`p-4 rounded-lg mb-6 ${isCorrect ? 'bg-emerald-50' : 'bg-amber-50'}`}>
+          <p className="text-sm font-medium mb-1 text-amber-600 flex items-center gap-1">
             <Icon.Lightbulb className="w-4 h-4" /> Explanation:
           </p>
           <p className="text-gray-300">{question.explanation}</p>
@@ -187,7 +187,7 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
         <button
           onClick={() => setCurrentQuestion((prev) => Math.max(0, prev - 1))}
           disabled={currentQuestion === 0}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-white"
+          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-gray-900"
         >
           <span className="flex items-center gap-2">
             <Icon.ArrowLeft className="w-3.5 h-3.5" /> Previous
@@ -199,7 +199,7 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
             <button
               onClick={handleSubmitQuiz}
               disabled={Object.keys(selectedAnswers).length !== questions.length}
-              className="px-6 py-2 bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-white font-medium"
+              className="px-6 py-2 bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg text-gray-900 font-medium"
             >
               Submit Quiz
             </button>
@@ -207,7 +207,7 @@ export default function QuizComponent({ questions, lessonTitle, lessonId }: Quiz
         ) : (
           <button
             onClick={() => setCurrentQuestion((prev) => Math.min(questions.length - 1, prev + 1))}
-            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white"
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-gray-900"
           >
             <span className="flex items-center gap-2">
               Next <Icon.ArrowRight className="w-3.5 h-3.5" />

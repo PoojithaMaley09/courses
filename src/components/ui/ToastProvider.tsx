@@ -45,10 +45,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={toast.id}
             className={`rounded-lg border px-4 py-3 text-sm shadow-lg backdrop-blur-sm flex items-start gap-2 ${
               toast.type === 'success'
-                ? 'bg-green-950/80 border-green-800 text-green-200'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : toast.type === 'error'
-                ? 'bg-red-950/80 border-red-800 text-red-200'
-                : 'bg-zinc-900/90 border-zinc-700 text-zinc-200'
+                ? 'bg-red-50 border-red-200 text-red-800'
+                : 'bg-white border-gray-200 text-gray-800'
             }`}
           >
             {toast.type === 'success' ? (

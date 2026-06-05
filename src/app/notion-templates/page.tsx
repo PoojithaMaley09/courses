@@ -172,10 +172,10 @@ const templates: NotionTemplate[] = [
 const categories = ['All', 'Study & Notes', 'Time Management', 'Projects & Research', 'Personal Development'];
 
 const categoryColors: Record<string, string> = {
-  'Study & Notes': 'bg-blue-900/40 text-blue-300 border-blue-800/60',
-  'Time Management': 'bg-emerald-900/40 text-emerald-300 border-emerald-800/60',
-  'Projects & Research': 'bg-purple-900/40 text-purple-300 border-purple-800/60',
-  'Personal Development': 'bg-orange-900/40 text-orange-300 border-orange-800/60',
+  'Study & Notes': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Time Management': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'Projects & Research': 'bg-purple-50 text-purple-700 border-purple-200',
+  'Personal Development': 'bg-amber-50 text-amber-700 border-amber-200',
 };
 
 export default function NotionTemplatesPage() {
@@ -202,31 +202,31 @@ export default function NotionTemplatesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <header className="sticky top-0 z-20 border-b border-zinc-800 bg-black/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="sticky top-0 z-20 border-b border-gray-200 bg-gray-50/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors">
+            <Link href="/dashboard" className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors">
               <Icon.ChevronLeft className="w-4 h-4" /> Dashboard
             </Link>
-            <span className="text-zinc-700">/</span>
+            <span className="text-gray-500">/</span>
             <span className="text-sm font-medium">Notion Templates</span>
           </div>
           <a
             href="https://www.notion.so/templates/category/education"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors"
           >
             All Notion Templates <Icon.AngleRight className="w-3 h-3" />
           </a>
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b border-zinc-800">
+      <section className="relative overflow-hidden border-b border-gray-200">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-950/40 via-transparent to-purple-950/30 pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-6 py-20 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-zinc-400 mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs text-gray-500 mb-6">
             <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
             {templates.length} free templates
           </div>
@@ -236,7 +236,7 @@ export default function NotionTemplatesPage() {
               with Notion
             </span>
           </h1>
-          <p className="text-zinc-400 text-lg max-w-xl mx-auto">
+          <p className="text-gray-500 text-lg max-w-xl mx-auto">
             Free, ready-to-duplicate templates built for students. One click to add any template to your Notion workspace.
           </p>
         </div>
@@ -245,7 +245,7 @@ export default function NotionTemplatesPage() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <div className="relative flex-1">
-            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
@@ -253,7 +253,7 @@ export default function NotionTemplatesPage() {
               placeholder="Search templates..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -264,7 +264,7 @@ export default function NotionTemplatesPage() {
                 className={`px-3.5 py-2 text-sm rounded-lg transition-colors whitespace-nowrap ${
                   activeCategory === cat
                     ? 'bg-white text-black font-medium'
-                    : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
+                    : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
                 {cat === 'All' ? 'All Templates' : cat}
@@ -274,10 +274,10 @@ export default function NotionTemplatesPage() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-24 text-zinc-500">
+          <div className="text-center py-24 text-gray-400">
             No templates match &quot;{searchQuery}&quot;
             <br />
-            <button onClick={() => setSearchQuery('')} className="mt-3 text-sm text-zinc-500 hover:text-white underline">
+            <button onClick={() => setSearchQuery('')} className="mt-3 text-sm text-gray-400 hover:text-gray-900 underline">
               Clear search
             </button>
           </div>
@@ -289,34 +289,34 @@ export default function NotionTemplatesPage() {
           </div>
         )}
 
-        <div className="mt-20 pt-10 border-t border-zinc-800">
+        <div className="mt-20 pt-10 border-t border-gray-200">
           <h2 className="text-2xl font-bold text-center mb-2">How it works</h2>
-          <p className="text-zinc-500 text-center text-sm mb-10">Add any template to your Notion workspace in 30 seconds</p>
+          <p className="text-gray-400 text-center text-sm mb-10">Add any template to your Notion workspace in 30 seconds</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
               { n: '01', emoji: '👆', title: 'Click Open in Notion', desc: 'Opens the template directly in the Notion gallery.' },
               { n: '02', emoji: '📋', title: 'Duplicate to workspace', desc: 'Hit "Get template" or "Duplicate" to add it to your account.' },
               { n: '03', emoji: '✏️', title: 'Customise & go', desc: 'Add your course info, rename sections, and start studying.' },
             ].map((step) => (
-              <div key={step.n} className="relative bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-                <div className="absolute top-4 right-5 text-zinc-800 font-black text-3xl select-none">{step.n}</div>
+              <div key={step.n} className="relative bg-white border border-gray-200 rounded-2xl p-6">
+                <div className="absolute top-4 right-5 text-gray-600 font-black text-3xl select-none">{step.n}</div>
                 <div className="text-3xl mb-4">{step.emoji}</div>
                 <h3 className="font-semibold mb-1">{step.title}</h3>
-                <p className="text-zinc-500 text-sm">{step.desc}</p>
+                <p className="text-gray-400 text-sm">{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-blue-800/50 bg-gradient-to-r from-blue-950/50 to-purple-950/30 p-6">
+        <div className="mt-8 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-950/50 to-purple-950/30 p-6">
           <div className="flex items-start gap-4">
             <span className="text-3xl">💡</span>
             <div>
               <p className="font-semibold mb-1">Pro tip — Connect LearnWave with Notion</p>
-              <p className="text-zinc-400 text-sm leading-relaxed">
+              <p className="text-gray-500 text-sm leading-relaxed">
                 After generating a course on LearnWave, copy lesson content into the{' '}
-                <span className="text-white font-medium">Cornell Note-Taking</span> or{' '}
-                <span className="text-white font-medium">Lecture Notes Hub</span> templates to build a permanent, searchable knowledge base.
+                <span className="text-gray-900 font-medium">Cornell Note-Taking</span> or{' '}
+                <span className="text-gray-900 font-medium">Lecture Notes Hub</span> templates to build a permanent, searchable knowledge base.
               </p>
             </div>
           </div>
@@ -340,28 +340,28 @@ function TemplateCard({
   const catColor = categoryColors[template.category] || '';
 
   return (
-    <div className="group flex flex-col bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all">
+    <div className="group flex flex-col bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-gray-300 transition-all">
       <div className={`h-1 bg-gradient-to-r ${template.color}`} />
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex items-start justify-between mb-3">
           <span className="text-3xl leading-none">{template.emoji}</span>
           <div className="flex items-center gap-2">
             {template.popular && (
-              <span className="text-xs bg-yellow-900/50 text-yellow-400 border border-yellow-800/50 px-2 py-0.5 rounded-full">Popular</span>
+              <span className="text-xs bg-amber-50 text-amber-600 border border-amber-200 px-2 py-0.5 rounded-full">Popular</span>
             )}
             <span className={`text-xs px-2 py-0.5 rounded-full border ${catColor}`}>{template.category}</span>
           </div>
         </div>
-        <h3 className="font-semibold text-white text-base mb-1.5">{template.title}</h3>
-        <p className="text-zinc-400 text-sm leading-relaxed flex-1">{template.description}</p>
+        <h3 className="font-semibold text-gray-900 text-base mb-1.5">{template.title}</h3>
+        <p className="text-gray-500 text-sm leading-relaxed flex-1">{template.description}</p>
         <div className="flex flex-wrap gap-1.5 mt-3">
           {template.tags.map((tag) => (
-            <span key={tag} className="text-xs bg-zinc-800 text-zinc-500 px-2 py-0.5 rounded-full">{tag}</span>
+            <span key={tag} className="text-xs bg-gray-100 text-gray-400 px-2 py-0.5 rounded-full">{tag}</span>
           ))}
         </div>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="mt-3 flex items-center gap-1 text-xs text-zinc-600 hover:text-zinc-300 transition-colors"
+          className="mt-3 flex items-center gap-1 text-xs text-gray-400 hover:text-gray-700 transition-colors"
         >
           <Icon.ChevronDown className={`w-3 h-3 transition-transform ${expanded ? 'rotate-180' : ''}`} />
           {expanded ? 'Hide details' : "What's included"}
@@ -369,8 +369,8 @@ function TemplateCard({
         {expanded && (
           <ul className="mt-2 space-y-1.5 pl-1">
             {template.preview.map((item) => (
-              <li key={item} className="flex items-center gap-2 text-xs text-zinc-400">
-                <Icon.CheckCircle className="w-3 h-3 text-green-500 shrink-0" />
+              <li key={item} className="flex items-center gap-2 text-xs text-gray-500">
+                <Icon.CheckCircle className="w-3 h-3 text-emerald-500 shrink-0" />
                 {item}
               </li>
             ))}
@@ -382,7 +382,7 @@ function TemplateCard({
           href={template.notionUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 py-2.5 bg-white hover:bg-zinc-100 text-black text-sm font-semibold rounded-xl text-center transition-colors"
+          className="flex-1 py-2.5 bg-white hover:bg-gray-100 text-black text-sm font-semibold rounded-xl text-center transition-colors"
         >
           Open in Notion
         </a>
@@ -391,8 +391,8 @@ function TemplateCard({
           title={copied ? 'Copied!' : 'Copy link'}
           className={`px-3 py-2.5 rounded-xl text-sm transition-all ${
             copied
-              ? 'bg-green-900/50 text-green-400 border border-green-800/50'
-              : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white'
+              ? 'bg-emerald-50 text-emerald-600 border border-emerald-200/50'
+              : 'bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900'
           }`}
         >
           {copied ? (

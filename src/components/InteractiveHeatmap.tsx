@@ -43,7 +43,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
   }, [currentDate, data]);
 
   const getColorForCount = (count: number): string => {
-    if (count === 0) return '#212121';
+    if (count === 0) return '#e5e7eb';
     if (count < 2) return '#15803d'; // green-700
     if (count < 4) return '#22c55e'; // green-500
     return '#4ade80'; // green-400
@@ -131,8 +131,8 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
 
   if (!isClient) {
     return (
-      <div className="w-full bg-black rounded-lg border border-zinc-800 p-4">
-        <div className="h-32 bg-zinc-900 rounded animate-pulse" />
+      <div className="w-full bg-white rounded-lg border border-gray-200 p-4">
+        <div className="h-32 bg-gray-100 rounded animate-pulse" />
       </div>
     );
   }
@@ -145,7 +145,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           flex-direction: column;
           align-items: center;
           gap: 1.5rem;
-          background-color: #000;
+          background-color: transparent;
         }
 
         .heatmap-header {
@@ -162,7 +162,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           justify-items: center;
           align-items: center;
           background: none;
-          color: white;
+          color: #374151;
           width: 2.5rem;
           height: 2rem;
           border: none;
@@ -176,7 +176,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
         }
 
         .heatmap-header h1 {
-          color: white;
+          color: #374151;
           text-align: center;
           margin: 0;
           min-width: 200px;
@@ -193,16 +193,16 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
         .heatmap-cell {
           width: 100%;
           aspect-ratio: 1 / 1;
-          background-color: #212121;
+          background-color: #e5e7eb;
           border-radius: 4px;
           cursor: pointer;
           transition: transform 0.1s, box-shadow 0.2s;
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
         }
 
         .heatmap-cell:hover {
           transform: scale(1.15);
-          box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+          box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
         }
 
         .heatmap-cell-empty {
@@ -216,7 +216,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           align-items: center;
           gap: 0.5rem;
           font-size: 0.75rem;
-          color: #888;
+          color: #6b7280;
           margin-top: 1rem;
         }
 
@@ -224,7 +224,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           width: 12px;
           height: 12px;
           border-radius: 3px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(0, 0, 0, 0.06);
         }
       `}</style>
 
@@ -233,8 +233,8 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           <button onClick={prevMonth} title="Previous month">
             <svg
               aria-hidden="true"
-              fill="#ffffff"
-              stroke="#ffffff"
+              fill="#374151"
+              stroke="#374151"
               strokeWidth="1.5"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
@@ -250,8 +250,8 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
           <button onClick={nextMonth} title="Next month">
             <svg
               aria-hidden="true"
-              fill="#ffffff"
-              stroke="#ffffff"
+              fill="#374151"
+              stroke="#374151"
               strokeWidth="1.5"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
@@ -269,7 +269,7 @@ export default function InteractiveHeatmap({ data }: InteractiveHeatmapProps) {
 
         <div className="heatmap-legend">
           <span>Less</span>
-          <div className="heatmap-legend-item" style={{ backgroundColor: '#212121' }}></div>
+          <div className="heatmap-legend-item" style={{ backgroundColor: '#e5e7eb' }}></div>
           <div className="heatmap-legend-item" style={{ backgroundColor: '#15803d' }}></div>
           <div className="heatmap-legend-item" style={{ backgroundColor: '#22c55e' }}></div>
           <div className="heatmap-legend-item" style={{ backgroundColor: '#4ade80' }}></div>

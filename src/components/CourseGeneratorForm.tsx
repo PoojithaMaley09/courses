@@ -73,32 +73,28 @@ export default function CourseGeneratorForm({ onGenerate, isLoading }: CourseGen
 
   return (
     <div className="max-w-2xl mx-auto">
-      <form onSubmit={handleSubmit} className="bg-zinc-900 rounded-xl p-6 border border-zinc-800">
-        <h2 className="text-lg font-semibold mb-4">Generate Custom Course</h2>
-        
-        {/* Language Selection */}
-        <div className="mb-6">
-          <label htmlFor="language" className="block text-zinc-400 text-sm mb-2">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+        <h2 className="text-lg font-semibold mb-5 text-gray-900">Generate Custom Course</h2>
+
+        <div className="mb-5">
+          <label htmlFor="language" className="block text-gray-500 text-sm mb-1.5 font-medium">
             Programming Language
           </label>
           <select
             id="language"
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-zinc-500"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
             disabled={isLoading}
           >
             {languageOptions.map((lang) => (
-              <option key={lang} value={lang}>
-                {lang}
-              </option>
+              <option key={lang} value={lang}>{lang}</option>
             ))}
           </select>
         </div>
-        
-        {/* Topic Selection */}
-        <div className="mb-6">
-          <p className="text-zinc-400 text-sm mb-2">Select a topic to learn:</p>
+
+        <div className="mb-5">
+          <p className="text-gray-500 text-sm mb-2 font-medium">Select a topic to learn:</p>
           {filteredTopics.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {filteredTopics.map((example) => (
@@ -106,10 +102,10 @@ export default function CourseGeneratorForm({ onGenerate, isLoading }: CourseGen
                   key={example}
                   type="button"
                   onClick={() => setTopic(example)}
-                  className={`px-4 py-2 text-sm rounded transition-colors ${
+                  className={`px-3.5 py-1.5 text-sm rounded-lg transition-colors ${
                     topic === example
-                      ? 'bg-white text-black font-medium'
-                      : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white'
+                      ? 'bg-blue-600 text-white font-medium'
+                      : 'bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 border border-gray-200'
                   }`}
                   disabled={isLoading}
                 >
@@ -118,43 +114,41 @@ export default function CourseGeneratorForm({ onGenerate, isLoading }: CourseGen
               ))}
             </div>
           ) : (
-            <p className="text-zinc-500 text-sm">No topics available for {language}</p>
+            <p className="text-gray-400 text-sm">No topics available for {language}</p>
           )}
         </div>
 
-        {/* Learning Track */}
         <div className="mb-6">
-          <label htmlFor="track" className="block text-zinc-400 text-sm mb-2">
+          <label htmlFor="track" className="block text-gray-500 text-sm mb-1.5 font-medium">
             Learning Track
           </label>
           <select
             id="track"
             value={track}
             onChange={(e) => setTrack(e.target.value as 'beginner' | 'advanced')}
-            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-zinc-500"
+            className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-sm"
             disabled={isLoading}
           >
-            <option value="beginner">Beginner (One‑Shot)</option>
-            <option value="advanced">Advanced (Deep‑Dive)</option>
+            <option value="beginner">Beginner (One-Shot)</option>
+            <option value="advanced">Advanced (Deep-Dive)</option>
           </select>
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={!topic.trim() || isLoading}
-          className="w-full py-3 bg-white hover:bg-zinc-200 disabled:bg-zinc-700 disabled:text-zinc-500 disabled:cursor-not-allowed text-black font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 text-sm"
         >
           {isLoading ? (
             <>
-              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
               </svg>
               Generating...
             </>
           ) : (
-            'Generate Course →'
+            'Generate Course'
           )}
         </button>
       </form>

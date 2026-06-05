@@ -19,7 +19,7 @@ export default function YouTubeEmbed({ video }: YouTubeEmbedProps) {
         />
       </div>
       <div className="p-4">
-        <h4 className="font-medium text-white text-sm line-clamp-2">{video.title}</h4>
+        <h4 className="font-medium text-gray-900 text-sm line-clamp-2">{video.title}</h4>
         <p className="text-gray-400 text-xs mt-1">{video.channelTitle}</p>
       </div>
     </div>
