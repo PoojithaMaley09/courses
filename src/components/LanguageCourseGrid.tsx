@@ -14,7 +14,12 @@ interface VideoItem {
 }
 
 export default function LanguageCourseGrid() {
-  const languages = useMemo(() => courseSystemBlueprint.languages.sort(), []);
+  const allLanguages = useMemo(() => courseSystemBlueprint.languages.sort(), []);
+  const [search, setSearch] = useState('');
+  const languages = useMemo(
+    () => allLanguages.filter(l => l.toLowerCase().includes(search.toLowerCase())),
+    [allLanguages, search]
+  );
   const [loadingLanguage, setLoadingLanguage] = useState<string | null>(null);
   const [videosByLanguage, setVideosByLanguage] = useState<Record<string, VideoItem[]>>({});
   const { status } = useSession();
@@ -50,13 +55,28 @@ export default function LanguageCourseGrid() {
 
   return (
     <section className="mt-12">
-      <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
-        <Icon.Globe className="w-5 h-5 text-blue-600" />
-        Language Courses (Video‑Integrated)
-      </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+        <h2 className="text-xl font-semibold flex items-center gap-2 flex-1">
+          <Icon.Globe className="w-5 h-5 text-blue-600" />
+          Language Courses (Video‑Integrated)
+        </h2>
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Search languages…"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="w-full sm:w-52 pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400 bg-white"
+          />
+          <Icon.Search className="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-gray-400" />
+        </div>
+      </div>
       <p className="text-gray-500 text-sm mb-6">
         Select any language to preview relevant YouTube learning videos. These previews are fetched live via the YouTube API proxy.
       </p>
+      {languages.length === 0 && (
+        <p className="text-gray-400 text-sm py-6 text-center">No languages match "{search}"</p>
+      )}
 
       <div className="grid md:grid-cols-3 gap-4">
         {languages.map((lang) => (
